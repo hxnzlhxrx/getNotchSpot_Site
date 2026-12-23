@@ -17,9 +17,9 @@
           "url": "./apk/NotchSpot-1.21.0-android11+.apk",
           "minSdk": 30,
           "minAndroid": "11",
-          "bytes": 4035394,
+          "bytes": 4044603,
           "size": "4,0 MB",
-          "sha256": "91daedeaf91f389746ab42b76092c1bb0814c7d35996e89c285380d47ea155b4"
+          "sha256": "b08e86e8483a2d1f1f625982c0f0a4feb3b8a73a58aaa469d639ffbccb3c02c1"
         },
         {
           "id": "android8",
@@ -29,9 +29,9 @@
           "minSdk": 26,
           "minAndroid": "8.0",
           "maxAndroid": "10",
-          "bytes": 2227290,
+          "bytes": 2230344,
           "size": "2,2 MB",
-          "sha256": "bf6add9ad15d68cfa70ca4441a889c551167d5f620f9b874b9d194c84e9e7890"
+          "sha256": "c7d28bfb05ab3501463cd96eac2c2f29cea79efa97958ca9b45e1d76247e3a2b"
         }
       ]
     }
