@@ -1,0 +1,470 @@
+/* =========================================================================
+   NotchSpot · Video Showcase Hero + Selector de Idioma MD3E (ES/EN/FR/PT-BR)
+   Conserva el sistema Mocha × Drácula / Latte × Alucard. El vídeo 16:10
+   contiene texto integrado, por lo que nunca se recorta ni se tapa el centro.
+   ========================================================================= */
+
+/* ---------- 1. Hero principal con vídeo showcase ---------- */
+.hero-video {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(80% 70% at 50% 42%, color-mix(in srgb, var(--drac-purple) 18%, transparent), transparent 72%),
+    var(--mocha-crust);
+  border-bottom: 1px solid var(--border-soft);
+  overflow: clip;
+}
+
+.hero-video__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: min(62svh, calc(100svh - var(--header-h) - 128px));
+  min-height: 200px;
+  display: grid;
+  place-items: center;
+  background: #08080e;
+  overflow: hidden;
+}
+
+@media (min-width: 760px) and (min-height: 540px) {
+  .hero-video__stage {
+    aspect-ratio: auto;
+    height: clamp(460px, calc(100svh - var(--header-h)), 900px);
+    max-height: none;
+  }
+}
+
+@media (min-width: 2560px) and (min-height: 900px) {
+  .hero-video__stage {
+    height: clamp(640px, calc(92svh - var(--header-h)), 960px);
+  }
+}
+
+/* Móvil horizontal con altura reducida: aprovecha la pantalla sin recortar el vídeo */
+@media (max-height: 539px) and (orientation: landscape) {
+  .hero-video__stage {
+    aspect-ratio: auto;
+    height: clamp(220px, calc(100svh - var(--header-h) - 72px), 360px);
+    max-height: none;
+  }
+}
+
+.hero-video__media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #08080e;
+}
+
+/* Velo inferior sutil solo en escritorio donde flota el dock de descarga */
+.hero-video__scrim {
+  display: none;
+}
+
+@media (min-width: 760px) and (min-height: 540px) {
+  .hero-video__scrim {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    height: 30%;
+    background: linear-gradient(
+      to top,
+      rgba(11, 11, 18, 0.88) 0%,
+      rgba(11, 11, 18, 0.44) 55%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+/* Barra de acciones de descarga + controles de audio/reproducción (optimizada para pulgar en móvil) */
+.hero-video__dock-wrap {
+  position: relative;
+  z-index: 2;
+  padding: var(--space-3) max(var(--gutter), env(safe-area-inset-left)) var(--space-4) max(var(--gutter), env(safe-area-inset-right));
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border-soft);
+}
+
+@media (min-width: 760px) and (min-height: 540px) {
+  .hero-video__dock-wrap {
+    position: absolute;
+    inset: auto 0 clamp(16px, 3vh, 30px);
+    padding: 0 var(--gutter);
+    background: transparent;
+    border-top: 0;
+    pointer-events: none;
+  }
+}
+
+.hero-video__dock {
+  pointer-events: auto;
+  margin-inline: auto;
+  width: min(100%, fit-content);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  padding: 0;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 760px) and (min-height: 540px) {
+  .hero-video__dock {
+    padding: 8px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(24, 24, 37, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+            backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  .hero-video__dock .btn--outline {
+    color: var(--mocha-fg);
+    border-color: rgba(248, 248, 242, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .hero-video__dock .btn--outline:hover {
+    border-color: var(--drac-purple);
+    background: rgba(189, 147, 249, 0.16);
+  }
+
+  .hero-video__dock .hero-video__ctrl {
+    color: var(--mocha-fg);
+    border-color: rgba(248, 248, 242, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .hero-video__dock .hero-video__ctrl:hover {
+    border-color: var(--drac-purple);
+    background: rgba(189, 147, 249, 0.2);
+  }
+}
+
+.hero-video__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 759px) {
+  .hero-video__dock {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+  .hero-video__actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  .hero-video__actions .btn--primary {
+    width: 100%;
+    min-height: 54px;
+    font-size: var(--text-md);
+  }
+  .hero-video__actions .btn--outline {
+    width: 100%;
+    min-height: 46px;
+  }
+  .hero-video__controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .hero-video__ctrl--audio {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 759px) {
+  .hero-video__actions {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
+.hero-video__divider {
+  display: none;
+}
+
+@media (min-width: 760px) and (min-height: 540px) {
+  .hero-video__divider {
+    display: block;
+    width: 1px;
+    height: 28px;
+    background: rgba(248, 248, 242, 0.18);
+    flex-shrink: 0;
+  }
+}
+
+.hero-video__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero-video__ctrl {
+  flex-shrink: 0;
+}
+
+.hero-video__ctrl[aria-pressed="true"] {
+  background: var(--accent-container);
+  color: var(--on-accent-container);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Botón de audio flotante en la esquina superior derecha del vídeo en móvil */
+@media (max-width: 759px) {
+  .hero-video__ctrl--audio {
+    gap: 6px;
+    width: auto;
+    padding-inline: 14px;
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+}
+
+.hero-video__ctrl-label {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .hero-video__ctrl-label {
+    display: inline;
+  }
+}
+
+/* Sección secundaria (hero interactivo anterior preservado) */
+.hero--secondary {
+  padding-block: clamp(56px, 8vw, 96px);
+}
+
+/* ---------- 2. Selector de idioma MD3E (ES / EN / FR / PT-BR) ---------- */
+.lang-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang-picker__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  --m3-layer: transparent;
+  box-shadow: inset 0 0 0 999px var(--m3-layer);
+  transition:
+    translate var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    border-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    background-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    box-shadow var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.lang-picker__btn:hover {
+  border-color: var(--accent);
+  --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-hover), transparent);
+}
+
+.lang-picker__btn:active {
+  scale: 0.94;
+  border-radius: 14px;
+  --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-press), transparent);
+  transition-duration: 90ms;
+}
+
+.lang-picker__btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--accent-container);
+  color: var(--on-accent-container);
+  border-radius: 16px;
+}
+
+.lang-picker__globe {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.lang-picker__chev {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform var(--dur-expressive-spatial) var(--ease-expressive-bounce);
+}
+
+.lang-picker__btn[aria-expanded="true"] .lang-picker__chev {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 479px) {
+  .lang-picker__btn {
+    min-height: 44px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .lang-picker__globe {
+    width: 15px;
+    height: 15px;
+  }
+  .lang-picker__chev {
+    display: none;
+  }
+  .lang-picker__menu {
+    right: -4px;
+    max-width: calc(100vw - 24px);
+  }
+}
+
+.lang-picker__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: var(--z-overlay);
+  min-width: 184px;
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--card-inner-rim), var(--shadow-3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform-origin: top right;
+  opacity: 0;
+  scale: 0.92;
+  translate: 0 -8px;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-expressive-effects) var(--ease-expressive-effects),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    translate var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    visibility var(--dur-expressive-effects);
+}
+
+.lang-picker__menu.is-open {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lang-picker__opt {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  cursor: pointer;
+  text-align: left;
+  --m3-layer: transparent;
+  box-shadow: inset 0 0 0 999px var(--m3-layer);
+  transition:
+    background-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    box-shadow var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.lang-picker__opt:hover {
+  --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-hover), transparent);
+  color: var(--text-strong);
+}
+
+.lang-picker__opt:active {
+  scale: 0.96;
+  border-radius: 10px;
+  transition-duration: 90ms;
+}
+
+.lang-picker__opt[aria-selected="true"] {
+  background: var(--accent-container);
+  color: var(--on-accent-container);
+}
+
+.lang-picker__tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  opacity: 0.78;
+}
+
+/* Fila de idiomas en el menú móvil */
+.mobile-lang {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.mobile-lang__btn {
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    background-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    border-color var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.mobile-lang__btn:active {
+  scale: 0.94;
+  border-radius: 12px;
+}
+
+.mobile-lang__btn[aria-pressed="true"] {
+  background: var(--accent-container);
+  color: var(--on-accent-container);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+:root[data-motion="quieto"] .lang-picker__menu,
+:root[data-motion="quieto"] .lang-picker__btn,
+:root[data-motion="quieto"] .lang-picker__opt {
+  transition-duration: 0.01ms !important;
+}

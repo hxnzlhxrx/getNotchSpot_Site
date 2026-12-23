@@ -1,0 +1,349 @@
+/* =========================================================================
+   NotchSpot · Hoja inferior «Contacto» (<dialog class="sheet">)
+   Diseño compacto tipo bento que contiene todas las tarjetas sin scroll
+   en todos los breakpoints (móvil vertical, horizontal, tableta y escritorio).
+   ========================================================================= */
+
+.sheet {
+  --drag: 0px;
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  padding: 0 0 env(safe-area-inset-bottom);
+  width: min(100%, 580px);
+  max-width: 100%;
+  height: fit-content;
+  max-height: calc(100dvh - 12px);
+  box-sizing: border-box;
+  flex-direction: column;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--card-inner-rim), var(--shadow-3);
+  translate: 0 var(--drag);
+  transition: translate var(--dur-sheet) var(--ease-expressive-bounce);
+}
+
+.sheet[open] {
+  display: flex;
+}
+
+.sheet.is-closing {
+  translate: 0 105%;
+  transition: translate 240ms var(--ease-exit);
+  pointer-events: none;
+}
+
+@starting-style {
+  .sheet[open] {
+    translate: 0 100%;
+  }
+}
+
+.sheet.is-dragging {
+  transition: none;
+}
+
+.sheet::backdrop {
+  background: color-mix(in srgb, var(--bg-deep) 55%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.sheet[open]::backdrop {
+  opacity: 1;
+}
+
+.sheet.is-closing::backdrop {
+  opacity: 0;
+  transition: opacity 220ms var(--ease-exit);
+}
+
+@starting-style {
+  .sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+html:has(.sheet[open]) {
+  overflow: hidden;
+}
+
+.sheet__grip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--border-soft);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.sheet__grip:active {
+  cursor: grabbing;
+}
+
+/* Asa superior: mini isla negra */
+.sheet__handle {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  translate: -50% 0;
+  width: 48px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--island-bg);
+  box-shadow: inset 0 0 0 1px var(--island-rim);
+}
+
+.sheet__title {
+  grid-column: 2;
+  text-align: center;
+  font-size: var(--text-h3);
+  line-height: 1.2;
+}
+
+.sheet__title:focus {
+  outline: none;
+}
+
+.sheet__close {
+  grid-column: 3;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.sheet__body {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  overflow: visible;
+}
+
+@media (min-width: 600px) {
+  .sheet__body {
+    padding: var(--space-4) var(--space-5) var(--space-5);
+  }
+}
+
+/* Rejilla bento compacta: siempre 2 columnas para las filas de utilidades y enlaces */
+.sheet__grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 480px) {
+  .sheet__grid {
+    gap: var(--space-3);
+  }
+}
+
+.sheet__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--card-nested-bg);
+  border: 1px solid var(--card-nested-border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+  transition:
+    opacity var(--dur-base) var(--ease-standard),
+    translate var(--dur-slow) var(--ease-emphasized),
+    border-color var(--dur-fast) var(--ease-standard);
+  transition-delay: calc(60ms + var(--i, 0) * 35ms);
+}
+
+@media (min-width: 480px) {
+  .sheet__card {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+.sheet__card--wide {
+  grid-column: 1 / -1;
+}
+
+.sheet__card--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.sheet__card--link {
+  padding: 0;
+}
+
+.sheet__card-anchor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 54px;
+  padding: var(--space-3);
+  border-radius: inherit;
+  text-decoration: none;
+  color: inherit;
+}
+
+@media (min-width: 480px) {
+  .sheet__card-anchor {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+.sheet__card--link:hover {
+  border-color: var(--card-border-hover);
+}
+
+.sheet__card-arrow {
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+@starting-style {
+  .sheet[open] .sheet__card {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+.sheet__card:nth-child(2) { --i: 1; }
+.sheet__card:nth-child(3) { --i: 2; }
+.sheet__card:nth-child(4) { --i: 3; }
+.sheet__card:nth-child(5) { --i: 4; }
+.sheet__card:nth-child(n+6) { --i: 5; }
+
+.sheet__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sheet__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent-container);
+  color: var(--on-accent-container);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sheet__card-copy {
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+.sheet__card-label {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.25;
+}
+
+.sheet__card-sub {
+  font-size: var(--text-xs);
+  color: var(--card-subtext);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.sheet__card-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sheet__card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.sheet__card--row .sheet__card-actions {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+/* Botones compactos dentro de la hoja (área táctil 44 px, cero desborde) */
+.sheet__btn {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+/* Móvil horizontal / pantallas muy bajas: rejilla ancha sin scroll */
+@media (max-height: 520px) {
+  .sheet {
+    width: min(96vw, 780px);
+  }
+  .sheet__grip {
+    padding: var(--space-3) var(--space-4) var(--space-2);
+  }
+  .sheet__body {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+  .sheet__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .sheet__card--wide {
+    grid-column: span 2;
+  }
+  .sheet__card {
+    padding: var(--space-2) var(--space-3);
+  }
+  .sheet__btn {
+    min-height: 38px;
+  }
+}
+
+/* Salvaguarda extrema solo si la ventana mide menos de 280 px de alto */
+@media (max-height: 280px) {
+  .sheet__body {
+    overflow-y: auto;
+  }
+}
+
+/* Niveles de movimiento ligero y quieto */
+:root[data-motion="ligero"] .sheet {
+  transition-timing-function: var(--ease-standard);
+}
+
+:root[data-motion="ligero"] .sheet__card {
+  transition-delay: 0ms;
+  translate: 0 0;
+}
+
+:root[data-motion="quieto"] .sheet,
+:root[data-motion="quieto"] .sheet::backdrop,
+:root[data-motion="quieto"] .sheet__card {
+  transition: none;
+  translate: 0 0;
+}

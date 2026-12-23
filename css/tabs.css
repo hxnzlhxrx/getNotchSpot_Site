@@ -1,0 +1,249 @@
+/* =========================================================================
+   NotchSpot · Pestañas deslizables «Mírala en acción»
+   Funciona sin JavaScript como carrusel scroll-snap con enlaces.
+   Indicador con forma de isla negra sincronizado con el dedo y el clic.
+   ========================================================================= */
+
+.tour {
+  margin-bottom: var(--space-12);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 3.5vw, 32px);
+  box-shadow: var(--card-inner-rim), var(--card-shadow);
+  container-type: inline-size;
+}
+
+.tour__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.tour__title {
+  font-size: var(--text-h3);
+}
+
+.tour__hint {
+  font-size: var(--text-sm);
+  color: var(--card-subtext);
+}
+
+.tour__tabs-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin-bottom: var(--space-5);
+  background: var(--card-nested-bg);
+  border: 1px solid var(--card-nested-border);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1);
+}
+
+.tour__tabs-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.tour__tabs {
+  position: relative;
+  display: flex;
+  min-width: max-content;
+  width: 100%;
+  gap: var(--space-1);
+}
+
+.tour__tab {
+  position: relative;
+  z-index: 2;
+  min-height: 44px;
+  padding: 0 clamp(12px, 3vw, 18px);
+  border-radius: var(--radius-pill);
+  scroll-snap-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  flex: 1 0 auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 120ms var(--ease-standard);
+}
+
+@media (min-width: 600px) {
+  .tour__tab {
+    min-height: 48px;
+  }
+}
+
+.tour__tab:hover {
+  color: var(--text-strong);
+}
+
+.tour__tab[data-pill-over="true"],
+.tour__tab[data-pill-over="true"]:hover {
+  color: var(--island-fg);
+}
+
+/* Indicador isla negra detrás del texto real: nunca se desalinea */
+.tour__ind {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--island-bg);
+  box-shadow: inset 0 0 0 1px var(--island-rim);
+  border-radius: var(--radius-pill);
+  clip-path: inset(0 var(--ind-r, 84%) 0 var(--ind-l, 0px) round 999px);
+  pointer-events: none;
+  opacity: 0;
+  will-change: clip-path;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.tour.is-enhanced .tour__ind {
+  opacity: 1;
+}
+
+/* Sin JS: la pestaña objetivo/hover sigue teniendo feedback claro */
+.tour:not(.is-enhanced) .tour__tab:first-of-type {
+  background: var(--island-bg);
+  color: var(--island-fg);
+}
+
+/* Pista deslizable con scroll-snap (100 % exacto por panel, cero desborde) */
+.tour__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tour__track::-webkit-scrollbar {
+  display: none;
+}
+
+.tour__panel {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  overflow: clip;
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+  padding: var(--space-2) var(--space-1);
+}
+
+@container (min-width: 40rem) {
+  .tour__panel {
+    grid-template-columns: clamp(220px, 28cqi, 272px) minmax(0, 1fr);
+    gap: clamp(24px, 4cqi, 48px);
+    padding: var(--space-4);
+  }
+}
+
+/* Teléfono dentro del panel con capa de isla completa (ASSETS.md §6) */
+.tour__phone {
+  margin: 0 auto;
+  width: min(216px, 58vw, 100%);
+  transition:
+    transform 480ms var(--ease-expressive-bounce),
+    opacity var(--dur-base) var(--ease-expressive-effects);
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .tour__phone {
+    width: min(168px, 30vw, 100%);
+  }
+}
+
+@container (min-width: 40rem) {
+  .tour__phone {
+    width: 100%;
+  }
+}
+
+/* Semi-flip horizontal limpio al activar cada panel (nunca se queda trabado) */
+[data-motion="completo"] .tour.is-enhanced .tour__panel:not([data-active="true"]) .tour__phone {
+  transform: perspective(1200px) rotateY(22deg) scale(0.95);
+  opacity: 0.72;
+}
+
+[data-motion="completo"] .tour.is-enhanced .tour__panel[data-active="true"] .tour__phone {
+  transform: perspective(1200px) rotateY(0deg) scale(1);
+  opacity: 1;
+}
+
+.tour__island-base,
+.tour__island-state {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Paso píldora → estado al activarse el panel con rebote elástico orgánico */
+.tour__island-base {
+  opacity: 0;
+  transition: opacity var(--dur-island-step) var(--ease-expressive-effects);
+}
+
+.tour__island-state {
+  opacity: 1;
+  transition:
+    opacity var(--dur-island-step) var(--ease-expressive-effects),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce);
+}
+
+.tour.is-enhanced .tour__panel:not([data-active="true"]) .tour__island-base {
+  opacity: 1;
+}
+
+.tour.is-enhanced .tour__panel:not([data-active="true"]) .tour__island-state {
+  opacity: 0;
+  scale: 0.94;
+}
+
+.tour__text {
+  max-width: 52ch;
+  transition:
+    opacity var(--dur-base) var(--ease-expressive-effects),
+    translate var(--dur-slow) var(--ease-expressive-bounce);
+}
+
+[data-motion="completo"] .tour.is-enhanced .tour__panel:not([data-active="true"]) .tour__text {
+  opacity: 0.45;
+  translate: 18px 0;
+}
+
+.tour__text h4 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-snug);
+  margin-bottom: var(--space-3);
+}
+
+.tour__text p {
+  font-size: var(--text-md);
+  color: var(--card-subtext);
+}
+
+:root[data-motion="quieto"] .tour__phone,
+:root[data-motion="quieto"] .tour__text,
+:root[data-motion="quieto"] .tour__island-base,
+:root[data-motion="quieto"] .tour__island-state {
+  transition: none;
+}

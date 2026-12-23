@@ -1,0 +1,39 @@
+{
+  "app": "NotchSpot",
+  "package": "com.notchspot.app",
+  "latest": "1.21.0",
+  "signingCertSha256": "3e1a6eee7000d5ec4f72e875e025ed55e8b98ba8a989e6cb171d64ea8ca065ca",
+  "releases": [
+    {
+      "version": "1.21.0",
+      "versionCode": 61,
+      "date": "2026-12-21",
+      "title": "Más fluida y ligera",
+      "builds": [
+        {
+          "id": "normal",
+          "label": "Android 11 o superior",
+          "file": "NotchSpot-1.21.0-android11+.apk",
+          "url": "./apk/NotchSpot-1.21.0-android11+.apk",
+          "minSdk": 30,
+          "minAndroid": "11",
+          "bytes": 4030974,
+          "size": "4,0 MB",
+          "sha256": "37d444caf5e50813fe03dbbb7d08447747d35eda8e769c830434580579f11196"
+        },
+        {
+          "id": "android8",
+          "label": "Android 8, 9 y 10",
+          "file": "NotchSpot-1.21.0-android8+.apk",
+          "url": "./apk/NotchSpot-1.21.0-android8+.apk",
+          "minSdk": 26,
+          "minAndroid": "8.0",
+          "maxAndroid": "10",
+          "bytes": 2223956,
+          "size": "2,2 MB",
+          "sha256": "1534e2253a17170ca29c4041cd64dd862059757c3c21664c159af837db81777e"
+        }
+      ]
+    }
+  ]
+}

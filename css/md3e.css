@@ -1,0 +1,429 @@
+/* =========================================================================
+   NotchSpot · Material Design 3 Expressive (MD3E) Global Layer
+   Conserva íntegramente los tokens Mocha × Drácula (oscuro) y Latte × Alucard
+   (claro), añadiendo lenguaje MD3E:
+   - Curvas ease-in-out con rebote elástico orgánico en movimiento espacial
+   - Morphing de forma (píldora → squircle, círculo → cuadrado suave,
+     acordeones segmentados que se separan al abrir)
+   - Capas de estado tonales basadas en currentColor (hover 8%, focus/press 10-12%)
+   - Respeto estricto a punteros reales (sin sticky hover), ligero y quieto
+   ========================================================================= */
+
+/* ---------- 1. Botones MD3E: state layer + morph píldora → squircle ---------- */
+.btn:not(:disabled):not([aria-disabled="true"]) {
+  --m3-layer: transparent;
+  box-shadow: inset 0 0 0 999px var(--m3-layer);
+  transition:
+    translate var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    box-shadow var(--dur-expressive-effects) var(--ease-expressive-effects),
+    background-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    border-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    color var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.btn:not(:disabled):not([aria-disabled="true"]):focus-visible {
+  --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-focus), transparent);
+}
+
+.btn:not(:disabled):not([aria-disabled="true"]):active {
+  --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-press), transparent);
+  translate: 0 1px;
+  scale: 0.955;
+  border-radius: 14px;
+  transition-duration: 110ms;
+  transition-timing-function: var(--ease-expressive-effects);
+}
+
+.btn--lg:not(:disabled):active {
+  border-radius: 16px;
+}
+
+.btn--icon:not(:disabled):active {
+  border-radius: 14px;
+  scale: 0.92;
+}
+
+/* ---------- 2. Controles segmentados, pestañas y navegación ---------- */
+.nav-desktop a,
+.mobile-menu__nav a,
+.toc__list a,
+.island-switcher__btn {
+  --m3-layer: transparent;
+  box-shadow: inset 0 0 0 999px var(--m3-layer);
+  transition:
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    translate var(--dur-expressive-spatial) var(--ease-expressive-spatial),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    background-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    border-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    box-shadow var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.nav-desktop a:active,
+.toc__list a:active,
+.island-switcher__btn:active {
+  --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-press), transparent);
+  scale: 0.95;
+  border-radius: 12px;
+  transition-duration: 100ms;
+}
+
+.mobile-menu__nav a:active {
+  --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-press), transparent);
+  scale: 0.975;
+  border-radius: 14px;
+  transition-duration: 100ms;
+}
+
+.island-switcher {
+  border-radius: var(--radius-pill);
+  padding: 5px;
+}
+
+.island-switcher__btn[aria-pressed="true"] {
+  border-radius: var(--radius-pill);
+}
+
+/* Pestañas «Mírala en acción»: tacto elástico sin romper el clip-path del indicador */
+.tour__tab {
+  transition:
+    color 120ms var(--ease-expressive-effects),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce);
+}
+
+.tour__tab:active {
+  scale: 0.95;
+  transition-duration: 90ms;
+}
+
+/* ---------- 3. Contenedores e iconos expresivos MD3E ---------- */
+.tile__icon {
+  border-radius: 16px;
+  transition:
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    rotate var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    background-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    border-color var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.step-item__num {
+  border-radius: 11px;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+  transition:
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    rotate var(--dur-expressive-spatial) var(--ease-expressive-bounce);
+}
+
+.fit-card,
+.dl-card,
+.release-card,
+.step-item__card,
+.callout,
+.qr-card,
+.tour,
+.toc,
+.footer__card,
+.footer__disclaimer {
+  transition:
+    translate var(--dur-expressive-spatial) var(--ease-expressive-spatial),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    border-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    box-shadow var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.footer__links a,
+.footer__disclaimer-summary {
+  --m3-layer: transparent;
+  box-shadow: inset 0 0 0 999px var(--m3-layer);
+  transition:
+    translate var(--dur-expressive-spatial) var(--ease-expressive-spatial),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    border-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    box-shadow var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.footer__links a:active {
+  --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-press), transparent);
+  scale: 0.97;
+  border-radius: 10px;
+  transition-duration: 90ms;
+}
+
+.footer__disclaimer[open] > .footer__disclaimer-body {
+  animation: accordion-in var(--dur-expressive-spatial) var(--ease-expressive-spatial);
+}
+
+.sheet__card--link {
+  --m3-layer: transparent;
+  box-shadow: inset 0 0 0 999px var(--m3-layer);
+  transition:
+    translate var(--dur-expressive-spatial) var(--ease-expressive-spatial),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    border-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    box-shadow var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.sheet__card--link:active {
+  --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-press), transparent);
+  scale: 0.97;
+  border-radius: 14px;
+  transition-duration: 100ms;
+}
+
+/* Badges y kicker con sensación táctil orgánica */
+.badge,
+.hero__kicker {
+  transition:
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    border-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    background-color var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+/* ---------- 4. Acordeones segmentados MD3E (se separan y redondean al abrir) ---------- */
+.accordion:not(.accordion--card) {
+  border-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.accordion:not(.accordion--card) .accordion__item {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  box-shadow: var(--card-inner-rim);
+  overflow: clip;
+  transition:
+    margin var(--dur-expressive-spatial) var(--ease-expressive-spatial),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    border-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    box-shadow var(--dur-expressive-effects) var(--ease-expressive-effects),
+    background-color var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.accordion:not(.accordion--card) .accordion__item:first-child {
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+}
+
+.accordion:not(.accordion--card) .accordion__item:last-child {
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+.accordion:not(.accordion--card) .accordion__item[open] {
+  margin-block: var(--space-2);
+  border-radius: var(--radius-lg);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-inner-rim), var(--card-shadow);
+}
+
+.accordion:not(.accordion--card) .accordion__item[open]:first-child {
+  margin-top: 0;
+}
+
+.accordion:not(.accordion--card) .accordion__item[open]:last-child {
+  margin-bottom: 0;
+}
+
+.accordion:not(.accordion--card) .accordion__summary {
+  padding: var(--space-4) var(--space-5);
+  --m3-layer: transparent;
+  box-shadow: inset 0 0 0 999px var(--m3-layer);
+  transition:
+    color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    box-shadow var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.accordion:not(.accordion--card) .accordion__content {
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+.accordion__chevron {
+  transition:
+    transform var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    color var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.accordion__item[open] > .accordion__summary .accordion__chevron,
+.changelog-item[open] > .changelog-item__summary .accordion__chevron {
+  color: var(--accent);
+}
+
+/* Historial de novedades: morphing suave en .changelog-item */
+.changelog-item {
+  transition:
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    border-color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    box-shadow var(--dur-expressive-effects) var(--ease-expressive-effects),
+    translate var(--dur-expressive-spatial) var(--ease-expressive-spatial);
+}
+
+.changelog-item__summary {
+  --m3-layer: transparent;
+  box-shadow: inset 0 0 0 999px var(--m3-layer);
+  transition:
+    color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    box-shadow var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+/* ---------- 5. Botones flotantes MD3E (.to-top, .data-tab) ---------- */
+.to-top {
+  transition:
+    opacity var(--dur-base) var(--ease-expressive-effects),
+    scale var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    translate var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    gap var(--dur-expressive-spatial) var(--ease-expressive-spatial),
+    padding var(--dur-expressive-spatial) var(--ease-expressive-spatial),
+    visibility var(--dur-base);
+}
+
+.to-top:active {
+  scale: 0.92;
+  border-radius: 16px;
+  transition-duration: 100ms;
+}
+
+.data-tab:active {
+  scale: 0.965;
+  border-radius: 14px 14px 0 0;
+  transition-duration: 100ms;
+}
+
+/* ---------- 6. Interacciones solo en punteros reales con hover ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):not([aria-disabled="true"]):hover {
+    --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-hover), transparent);
+    translate: 0 -2px;
+    scale: 1.015;
+  }
+
+  .btn:not(:disabled):not([aria-disabled="true"]):active:hover {
+    --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-press), transparent);
+    translate: 0 1px;
+    scale: 0.955;
+  }
+
+  .btn--icon:not(:disabled):hover {
+    scale: 1.06;
+    translate: 0 -1px;
+    border-radius: 18px;
+  }
+
+  .btn--icon:not(:disabled):active:hover {
+    scale: 0.92;
+    translate: 0 1px;
+    border-radius: 14px;
+  }
+
+  .nav-desktop a:hover,
+  .toc__list a:hover,
+  .island-switcher__btn:hover {
+    --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-hover), transparent);
+  }
+
+  .tile:hover .tile__icon {
+    border-radius: 22px;
+    scale: 1.08;
+    rotate: -4deg;
+  }
+
+  .step-item:hover .step-item__num {
+    border-radius: 50%;
+    scale: 1.12;
+    rotate: 6deg;
+  }
+
+  .fit-card:hover,
+  .dl-card:hover,
+  .step-item__card:hover {
+    translate: 0 -3px;
+    border-color: var(--card-border-hover);
+  }
+
+  .accordion:not(.accordion--card) .accordion__summary:hover,
+  .changelog-item__summary:hover,
+  .sheet__card--link:hover,
+  .footer__links a:hover,
+  .footer__disclaimer-summary:hover {
+    --m3-layer: color-mix(in srgb, currentColor var(--m3-layer-hover), transparent);
+  }
+
+  .footer__card:hover {
+    border-color: var(--card-border-hover);
+  }
+
+  .footer__links a:hover {
+    translate: 2px 0;
+  }
+
+  .sheet__card--link:hover {
+    translate: 0 -2px;
+  }
+
+  .badge:hover,
+  .hero__kicker:hover {
+    scale: 1.03;
+  }
+}
+
+/* ---------- 7. Degradación en modo ligero / quieto / prefers-reduced-motion ---------- */
+:root[data-motion="ligero"] .btn,
+:root[data-motion="ligero"] .fit-card,
+:root[data-motion="ligero"] .dl-card,
+:root[data-motion="ligero"] .step-item__card,
+:root[data-motion="ligero"] .accordion__item,
+:root[data-motion="ligero"] .changelog-item,
+:root[data-motion="ligero"] .tile__icon,
+:root[data-motion="ligero"] .step-item__num {
+  transition-timing-function: var(--ease-standard);
+}
+
+:root[data-motion="quieto"] .btn,
+:root[data-motion="quieto"] .nav-desktop a,
+:root[data-motion="quieto"] .mobile-menu__nav a,
+:root[data-motion="quieto"] .toc__list a,
+:root[data-motion="quieto"] .island-switcher__btn,
+:root[data-motion="quieto"] .tour__tab,
+:root[data-motion="quieto"] .tile__icon,
+:root[data-motion="quieto"] .step-item__num,
+:root[data-motion="quieto"] .fit-card,
+:root[data-motion="quieto"] .dl-card,
+:root[data-motion="quieto"] .release-card,
+:root[data-motion="quieto"] .step-item__card,
+:root[data-motion="quieto"] .accordion__item,
+:root[data-motion="quieto"] .accordion__chevron,
+:root[data-motion="quieto"] .changelog-item,
+:root[data-motion="quieto"] .sheet__card--link,
+:root[data-motion="quieto"] .badge,
+:root[data-motion="quieto"] .hero__kicker,
+:root[data-motion="quieto"] .to-top,
+:root[data-motion="quieto"] .data-tab {
+  transition-duration: 0.01ms !important;
+}
+
+:root[data-motion="quieto"] :is(.btn, .btn--icon, .nav-desktop a, .toc__list a, .island-switcher__btn, .tour__tab, .fit-card, .dl-card, .step-item__card, .sheet__card--link, .badge, .hero__kicker, .to-top, .data-tab):is(:hover, :active) {
+  scale: 1 !important;
+  translate: 0 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .btn--icon, .nav-desktop a, .mobile-menu__nav a, .toc__list a, .island-switcher__btn, .tour__tab, .tile__icon, .step-item__num, .fit-card, .dl-card, .release-card, .step-item__card, .accordion__item, .accordion__chevron, .changelog-item, .sheet__card--link, .badge, .hero__kicker, .to-top, .data-tab) {
+    transition-duration: 0.01ms !important;
+  }
+  :is(.btn, .btn--icon, .nav-desktop a, .toc__list a, .island-switcher__btn, .tour__tab, .fit-card, .dl-card, .step-item__card, .sheet__card--link, .badge, .hero__kicker, .to-top, .data-tab):is(:hover, :active) {
+    scale: 1 !important;
+    translate: 0 0 !important;
+  }
+}

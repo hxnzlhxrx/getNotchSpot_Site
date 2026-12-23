@@ -1,0 +1,44 @@
+# Internal working documentation (keep only README.md)
+/ASSETS.md
+/CHANGELOG.md
+/CONTENT.md
+/DESIGN.md
+/DESIGNSYSTEM.md
+/HOSTING.md
+/INSTALL.md
+/MASTER_PROMPT.md
+/PRIVACY.md
+/PROMPT_ANIMACIONES.md
+
+# Unused root kit exports (active tokens live in css/tokens.css)
+/tokens.css
+/tokens.json
+
+# Gishiko framework and agent tooling
+.agent/
+.agents/
+.claude/
+.codex/
+.gishiko/
+AGENTS.md
+CLAUDE.md
+/adapters/
+/architecture/
+/docs/
+/evals/
+/examples/
+/integrations/
+/legacy/
+/plans/
+/tests/
+/tools/
+
+# OS, editor & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+*.swp

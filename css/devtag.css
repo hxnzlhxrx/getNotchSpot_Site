@@ -1,0 +1,414 @@
+/* =========================================================================
+   NotchSpot · DevTag </gishikoDev_> (refactorizado de Dovela v2 + MD3E)
+   Firma compacta en píldora concéntrica con trazo espectral uniforme
+   (2px base → 3px hover/vitrina, sin bordes fraccionarios ni artefactos
+   de esquina), ondas recortadas y morph píldora → squircle al pulsar.
+   ========================================================================= */
+
+@property --dev-glow-spin {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.footer__creator {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.devtag,
+.devtag:visited {
+  --devtag-radius: 999px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: min(100%, calc(100vw - 32px));
+  padding: 6px 16px;
+  border: 0;
+  border-radius: var(--devtag-radius);
+  appearance: none;
+  background: transparent;
+  color: var(--text);
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateZ(0);
+  transform-origin: center;
+  transition:
+    transform var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    color var(--dur-expressive-effects) var(--ease-expressive-effects),
+    filter var(--dur-expressive-spatial) var(--ease-expressive-effects);
+}
+
+.devtag:hover,
+.devtag:focus,
+.devtag:focus-visible {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+  text-decoration: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .devtag:hover { color: var(--text); }
+  .devtag:hover .devtag__glow { opacity: .78; }
+}
+
+/* Halo ambiental difuso detrás del anillo (misma geometría píldora) */
+.devtag::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  top: 50%;
+  right: -6px;
+  left: -6px;
+  height: 38px;
+  border-radius: var(--devtag-radius);
+  background: conic-gradient(from var(--dev-glow-spin),
+    color-mix(in srgb, var(--drac-purple) 58%, transparent),
+    color-mix(in srgb, var(--drac-cyan) 54%, transparent),
+    color-mix(in srgb, var(--drac-green) 50%, transparent),
+    color-mix(in srgb, var(--drac-yellow) 46%, transparent),
+    color-mix(in srgb, var(--drac-orange) 50%, transparent),
+    color-mix(in srgb, var(--drac-pink) 56%, transparent),
+    color-mix(in srgb, var(--drac-purple) 58%, transparent));
+  opacity: .18;
+  filter: blur(10px);
+  transform: translateY(-50%);
+  animation: devtag-glow-spin 16s linear infinite;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-expressive-effects) var(--ease-expressive-effects),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape),
+    filter var(--dur-expressive-spatial) var(--ease-expressive-effects);
+}
+
+/* Ondas concéntricas recortadas con 1px de margen dentro del borde interior del anillo */
+.devtag__ripples {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -1px;
+  left: -1px;
+  height: 30px;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--devtag-radius);
+  -webkit-clip-path: inset(0 round var(--devtag-radius));
+          clip-path: inset(0 round var(--devtag-radius));
+  contain: paint;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.devtag__ripples::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle,
+    transparent 0 8px,
+    rgb(189 147 249 / .74) 8.2px 9.4px,
+    transparent 9.8px 16px,
+    rgb(139 233 253 / .66) 16.2px 17.35px,
+    transparent 17.75px 24px,
+    rgb(80 250 123 / .62) 24.2px 25.3px,
+    transparent 25.7px 32px,
+    rgb(255 121 198 / .62) 32.2px 33.25px,
+    transparent 33.65px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.28);
+  transform-origin: center;
+}
+
+/* Paleta de ondas con alto contraste en tema claro (Latte × Alucard) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="oscuro"]) .devtag__ripples::before {
+    background: repeating-radial-gradient(circle,
+      transparent 0 8px,
+      rgb(100 74 201 / .68) 8.2px 9.4px,
+      transparent 9.8px 16px,
+      rgb(3 106 150 / .58) 16.2px 17.35px,
+      transparent 17.75px 24px,
+      rgb(20 113 10 / .56) 24.2px 25.3px,
+      transparent 25.7px 32px,
+      rgb(163 20 77 / .56) 32.2px 33.25px,
+      transparent 33.65px);
+  }
+}
+
+:root[data-theme="claro"] .devtag__ripples::before {
+  background: repeating-radial-gradient(circle,
+    transparent 0 8px,
+    rgb(100 74 201 / .68) 8.2px 9.4px,
+    transparent 9.8px 16px,
+    rgb(3 106 150 / .58) 16.2px 17.35px,
+    transparent 17.75px 24px,
+    rgb(20 113 10 / .56) 24.2px 25.3px,
+    transparent 25.7px 32px,
+    rgb(163 20 77 / .56) 32.2px 33.25px,
+    transparent 33.65px);
+}
+
+.devtag__logo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  min-width: 0;
+  color: inherit;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: .02em;
+  transition: color var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+.devtag__icon {
+  position: relative;
+  z-index: 2;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  transition:
+    transform var(--dur-expressive-spatial) var(--ease-expressive-bounce),
+    color var(--dur-expressive-effects) var(--ease-expressive-effects);
+}
+
+/* Anillo uniforme sin bordes transparentes fraccionarios:
+   - Altura par (36px) + border: 0 + padding entero (2px) + border-radius: 999px
+     => grosor idéntico de 2px en los 4 lados y en ambos arcos semicirculares.
+   - En hover/vitrina crece 1px hacia afuera por cada lado (38px, padding: 3px),
+     manteniendo inmóvil la abertura interior de 32px. */
+.devtag__glow {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: -4px;
+  left: -4px;
+  height: 36px;
+  box-sizing: border-box;
+  border: 0;
+  padding: 2px;
+  border-radius: var(--devtag-radius);
+  background: conic-gradient(from var(--dev-glow-spin),
+    var(--drac-purple) 0deg,
+    var(--drac-cyan) 60deg,
+    var(--drac-green) 120deg,
+    var(--drac-yellow) 180deg,
+    var(--drac-orange) 240deg,
+    var(--drac-pink) 300deg,
+    var(--drac-purple) 360deg);
+  pointer-events: none;
+  opacity: .78;
+  transform: translateY(-50%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+  transition:
+    opacity var(--dur-expressive-effects) var(--ease-expressive-effects),
+    padding var(--dur-expressive-spatial) var(--ease-expressive-spatial),
+    right var(--dur-expressive-spatial) var(--ease-expressive-spatial),
+    left var(--dur-expressive-spatial) var(--ease-expressive-spatial),
+    height var(--dur-expressive-spatial) var(--ease-expressive-spatial),
+    border-radius var(--dur-expressive-spatial) var(--ease-expressive-shape);
+  animation: devtag-glow-spin 12s linear infinite;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="oscuro"]) .devtag__glow {
+    background: conic-gradient(from var(--dev-glow-spin),
+      var(--alu-purple) 0deg,
+      var(--alu-cyan) 72deg,
+      var(--alu-green) 144deg,
+      var(--alu-orange) 216deg,
+      var(--alu-pink) 288deg,
+      var(--alu-purple) 360deg);
+    opacity: .84;
+  }
+}
+
+:root[data-theme="claro"] .devtag__glow {
+  background: conic-gradient(from var(--dev-glow-spin),
+    var(--alu-purple) 0deg,
+    var(--alu-cyan) 72deg,
+    var(--alu-green) 144deg,
+    var(--alu-orange) 216deg,
+    var(--alu-pink) 288deg,
+    var(--alu-purple) 360deg);
+  opacity: .84;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .devtag:hover {
+    color: var(--text-strong);
+  }
+  .devtag:hover::before {
+    opacity: .28;
+    filter: blur(11px) saturate(1.12);
+    animation-duration: 8s;
+  }
+  .devtag:hover .devtag__glow {
+    right: -5px;
+    left: -5px;
+    height: 38px;
+    padding: 3px;
+    opacity: .98;
+    animation-duration: 7s;
+  }
+  .devtag:hover .devtag__ripples::before {
+    animation: devtag-ripple-hover 1.8s cubic-bezier(.45, 0, .2, 1) infinite;
+  }
+  .devtag:hover .devtag__icon {
+    transform: translate(1.5px, -1.5px);
+  }
+}
+
+/* Vitrina táctil (js/motion/devtag.js) */
+.devtag.is-showcase {
+  color: var(--text-strong);
+}
+.devtag.is-showcase::before {
+  opacity: .28;
+  filter: blur(11px) saturate(1.12);
+  animation-duration: 8s;
+}
+.devtag.is-showcase .devtag__glow {
+  right: -5px;
+  left: -5px;
+  height: 38px;
+  padding: 3px;
+  opacity: .98;
+  animation-duration: 7s;
+}
+.devtag.is-showcase .devtag__ripples::before {
+  animation: devtag-ripple-hover 1.8s cubic-bezier(.45, 0, .2, 1) 2;
+}
+
+.devtag:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 7px;
+  color: var(--text-strong);
+}
+.devtag:focus-visible::before { opacity: .26; }
+.devtag:focus-visible .devtag__glow { opacity: .98; }
+
+/* Pulsación MD3E: morph limpio píldora → squircle uniforme */
+.devtag:active {
+  --devtag-radius: 14px;
+  background: transparent;
+  box-shadow: none;
+  transform: translateY(1px) scale(.965);
+  filter: hue-rotate(12deg) saturate(1.12);
+  transition:
+    transform 80ms cubic-bezier(.4, 0, 1, 1),
+    border-radius 100ms var(--ease-expressive-shape),
+    color 80ms ease,
+    filter 80ms ease;
+}
+.devtag:active::before {
+  opacity: .30;
+  filter: blur(9px) saturate(1.14);
+}
+.devtag:active .devtag__ripples::before {
+  opacity: .36;
+  transform: translate(-50%, -50%) scale(.42);
+}
+.devtag:active .devtag__glow {
+  right: -4px;
+  left: -4px;
+  height: 36px;
+  padding: 2px;
+  opacity: 1;
+  transition-duration: 80ms;
+  animation-duration: 1.6s;
+}
+.devtag:active .devtag__icon {
+  transform: translate(1px, -1px) rotate(2deg);
+}
+
+@keyframes devtag-glow-spin {
+  to { --dev-glow-spin: 360deg; }
+}
+
+@keyframes devtag-ripple-hover {
+  0%   { opacity: 0;   transform: translate(-50%, -50%) scale(.52); filter: blur(0); }
+  30%  { opacity: .68; }
+  72%  { opacity: .28; }
+  100% { opacity: 0;   transform: translate(-50%, -50%) scale(1.52); filter: blur(.3px); }
+}
+
+/* Ahorro de batería en pestaña oculta y equipos de bajo rendimiento */
+[data-hidden] .devtag::before,
+[data-hidden] .devtag__glow,
+[data-hidden] .devtag__ripples::before {
+  animation-play-state: paused;
+}
+
+:root[data-motion="ligero"] .devtag::before,
+:root[data-motion="ligero"] .devtag__glow {
+  animation-play-state: paused;
+}
+
+:root[data-motion="ligero"] .devtag:hover::before,
+:root[data-motion="ligero"] .devtag:hover .devtag__glow,
+:root[data-motion="ligero"] .devtag.is-showcase::before,
+:root[data-motion="ligero"] .devtag.is-showcase .devtag__glow {
+  animation-play-state: running;
+}
+
+@media (max-width: 420px) {
+  .devtag { padding-inline: 14px; }
+}
+
+:root[data-motion="quieto"] .devtag,
+:root[data-motion="quieto"] .devtag::before,
+:root[data-motion="quieto"] .devtag__ripples::before,
+:root[data-motion="quieto"] .devtag__glow,
+:root[data-motion="quieto"] .devtag__icon {
+  animation: none !important;
+  transition-duration: .01ms !important;
+}
+
+:root[data-motion="quieto"] .devtag:active {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .devtag,
+  .devtag::before,
+  .devtag__ripples::before,
+  .devtag__glow,
+  .devtag__icon {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+  .devtag:active { transform: none; }
+  .devtag:hover .devtag__ripples::before,
+  .devtag.is-showcase .devtag__ripples::before {
+    opacity: .34;
+    transform: translate(-50%, -50%) scale(.95);
+  }
+}
+
+@media (forced-colors: active) {
+  .devtag { color: LinkText; outline-offset: 5px; }
+  .devtag::before,
+  .devtag__glow { display: none; }
+}

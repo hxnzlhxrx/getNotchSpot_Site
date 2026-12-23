@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es" data-releases-url="../releases.json">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo instalar NotchSpot · Guía paso a paso</title>
+  <meta name="description" content="Descarga, instala y deja configurada tu isla en Android paso a paso, desde el propio teléfono y con guía para Xiaomi e HyperOS.">
+  <meta name="theme-color" content="#1E1E2E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#E6E9EF" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://{{DOMINIO}}/instalar/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://{{DOMINIO}}/instalar/">
+  <meta property="og:title" content="Cómo instalar NotchSpot · Guía paso a paso">
+  <meta property="og:description" content="Instala y configura NotchSpot directamente desde tu teléfono Android, sin cables ni ordenador.">
+  <meta property="og:image" content="https://{{DOMINIO}}/assets/og-notchspot.png">
+  <meta property="og:image:alt" content="La isla de NotchSpot mostrando una canción junto a la cámara de un teléfono">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/icono/notchspot.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icono/png/notchspot-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+
+  <link rel="preload" href="../assets/fuentes/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fuentes/space-grotesk-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/island.css">
+
+  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/sheet.css">
+  <link rel="stylesheet" href="../css/devtag.css">
+  <link rel="stylesheet" href="../css/hero-video.css">
+  <link rel="stylesheet" href="../css/md3e.css">
+
+  <script src="../js/early.js"></script>
+</head>
+<body id="top">
+  <!-- Textura de ondas (wave lines) en 3 capas de profundidad -->
+  <div class="waves" aria-hidden="true">
+    <div class="waves__layer waves__layer--far">
+      <svg class="waves__svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path class="waves__path waves__path--subtle" d="M-120,120 C160,60 420,190 720,130 C1020,70 1240,180 1560,115"/>
+        <path class="waves__path waves__path--purple" d="M-120,250 C200,180 460,310 760,245 C1060,180 1280,295 1560,235"/>
+        <path class="waves__path waves__path--subtle" d="M-120,390 C180,325 480,455 780,395 C1080,335 1290,440 1560,380"/>
+        <path class="waves__path waves__path--cyan"   d="M-120,560 C210,490 500,625 810,565 C1120,505 1300,610 1560,550"/>
+        <path class="waves__path waves__path--subtle" d="M-120,730 C190,670 470,795 790,735 C1100,675 1300,785 1560,720"/>
+      </svg>
+    </div>
+    <div class="waves__layer waves__layer--mid">
+      <svg class="waves__svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path class="waves__path waves__path--pink"   d="M-120,185 C220,245 490,115 800,180 C1110,245 1310,130 1560,190"/>
+        <path class="waves__path waves__path--purple" d="M-120,465 C240,530 520,395 820,460 C1120,525 1320,410 1560,475"/>
+        <path class="waves__path waves__path--pink"   d="M-120,660 C230,725 510,595 830,660 C1150,725 1330,615 1560,670"/>
+      </svg>
+    </div>
+    <div class="waves__layer waves__layer--near">
+      <svg class="waves__svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path class="waves__path waves__path--cyan"   d="M-120,315 C260,240 540,390 860,320 C1180,250 1350,375 1560,310"/>
+        <path class="waves__path waves__path--purple" d="M-120,810 C250,745 560,875 880,815 C1200,755 1360,860 1560,805"/>
+      </svg>
+    </div>
+  </div>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="../" aria-label="NotchSpot, inicio">
+        <img class="brand__mark only-dark" src="../assets/icono/simbolo-para-fondo-oscuro.svg" width="44" height="17" alt="" aria-hidden="true">
+        <img class="brand__mark only-light" src="../assets/icono/simbolo-para-fondo-claro.svg" width="44" height="17" alt="" aria-hidden="true">
+        <span>NotchSpot</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <span class="nav-desktop__ind" aria-hidden="true"></span>
+        <a href="../#funciones">Qué hace</a>
+        <a href="./" aria-current="page">Cómo instalar</a>
+        <a href="../privacidad/">Privacidad</a>
+        <a href="../novedades/">Novedades</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang-picker" data-lang-picker>
+          <button class="lang-picker__btn" type="button" data-lang-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Cambiar idioma">
+            <svg class="lang-picker__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span data-lang-code data-no-i18n>ES</span>
+            <svg class="lang-picker__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul class="lang-picker__menu" role="listbox" data-lang-menu data-no-i18n aria-label="Seleccionar idioma">
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="es" aria-selected="true"><span>Español</span><span class="lang-picker__tag">ES</span></button></li>
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="en" aria-selected="false"><span>English</span><span class="lang-picker__tag">EN</span></button></li>
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="fr" aria-selected="false"><span>Français</span><span class="lang-picker__tag">FR</span></button></li>
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="pt-BR" aria-selected="false"><span>Português</span><span class="lang-picker__tag">PT</span></button></li>
+          </ul>
+        </div>
+
+        <button class="btn btn--icon" type="button" data-theme-toggle aria-label="Cambiar a tema claro">
+          <svg class="only-dark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="only-light" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <a class="btn btn--primary btn--sm" href="../#descargar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>
+          </svg>
+          <span class="header__cta-label-short">APK</span>
+          <span class="header__cta-label-full">Descargar</span>
+        </a>
+
+        <button class="btn btn--icon menu-toggle" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <div class="mobile-menu__top">
+      <a class="brand" href="../">
+        <img class="brand__mark only-dark" src="../assets/icono/simbolo-para-fondo-oscuro.svg" width="44" height="17" alt="" aria-hidden="true">
+        <img class="brand__mark only-light" src="../assets/icono/simbolo-para-fondo-claro.svg" width="44" height="17" alt="" aria-hidden="true">
+        <span>NotchSpot</span>
+      </a>
+      <button class="btn btn--icon" type="button" data-menu-close aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6l-12 12"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Menú móvil">
+      <a href="../#funciones">Qué hace</a>
+      <a href="./" aria-current="page">Cómo instalar</a>
+      <a href="../privacidad/">Privacidad</a>
+      <a href="../novedades/">Novedades</a>
+      <button class="btn btn--outline btn--lg btn--block" type="button" data-sheet-open aria-label="Abrir contacto"><span class="btn-mis-datos__avatar" aria-hidden="true">&lt;/&gt;</span><span>Contacto</span></button>
+      <div class="mobile-lang" role="group" aria-label="Seleccionar idioma" data-no-i18n>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="es" aria-pressed="true">ES</button>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="en" aria-pressed="false">EN</button>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="fr" aria-pressed="false">FR</button>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="pt-BR" aria-pressed="false">PT</button>
+      </div>
+    </nav>
+    <div class="mobile-menu__cta">
+      <a class="btn btn--primary btn--lg btn--block" href="../#descargar">Descargar para Android</a>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <header class="page-hero">
+      <div class="container">
+        <span class="eyebrow">GUÍA DE INSTALACIÓN</span>
+        <h1 class="page-hero__title">Instala y configura NotchSpot en minutos</h1>
+        <p class="page-hero__lead">Todo el proceso se hace directamente en tu teléfono Android, sin cables ni ordenador.</p>
+        <div class="callout callout--warning mt-6">
+          <svg class="callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <div class="callout__body">
+            <p><strong>Los avisos de Android son esperables.</strong> Como el APK se descarga directamente de esta web y no de una tienda, el sistema te pedirá confirmar un par de veces. Sigue estos pasos y quedarás listo al primer intento.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div data-hero-sentinel aria-hidden="true"></div>
+
+    <div class="container docs-layout">
+      <aside class="toc" aria-label="Índice de la guía">
+        <p class="toc__title">En esta guía</p>
+        <ol class="toc__list">
+          <li><a href="#paso-1">1. Elige tu edición</a></li>
+          <li><a href="#paso-2">2. Descarga el APK</a></li>
+          <li><a href="#paso-3">3. Instálalo en el teléfono</a></li>
+          <li><a href="#paso-4">4. Concede los permisos</a></li>
+          <li><a href="#paso-5">5. Ajuste para Xiaomi e HyperOS</a></li>
+          <li><a href="#paso-6">6. Prueba y calibra la isla</a></li>
+          <li><a href="#paso-7">7. Actualizar o desinstalar</a></li>
+          <li><a href="#problemas">8. Solución de problemas</a></li>
+        </ol>
+      </aside>
+
+      <div class="prose">
+        <!-- 1. Elige tu edición -->
+        <section class="prose-section" id="paso-1">
+          <h2>1. Elige tu edición</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Versión de tu Android</th>
+                  <th scope="col">Edición recomendada</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Android 11, 12, 13, 14, 15 o superior</td>
+                  <td><strong>NotchSpot <span data-release-version>1.21.0</span> Android11+</strong></td>
+                </tr>
+                <tr>
+                  <td>Android 8, 9 o 10</td>
+                  <td><strong>NotchSpot <span data-release-version>1.21.0</span> Android8+</strong></td>
+                </tr>
+                <tr>
+                  <td>Android 7 o anterior</td>
+                  <td>No compatible</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4">Si no recuerdas tu versión, abre <strong>Ajustes → Información del teléfono</strong> y busca <strong>Versión de Android</strong> (en Xiaomi, Redmi y POCO está en <strong>Ajustes → Sobre el teléfono</strong>).</p>
+          <p class="mt-4"><a class="btn btn--primary" href="../#descargar">Ir a descargar el APK</a></p>
+        </section>
+
+        <!-- 2. Descarga el APK -->
+        <section class="prose-section" id="paso-2">
+          <h2>2. Descarga el APK</h2>
+          <ol>
+            <li>Pulsa <strong>Descargar APK</strong> en la tarjeta que corresponda a tu versión de Android.</li>
+            <li>Si el navegador avisa de que el archivo puede ser dañino, elige <strong>Descargar de todos modos</strong>. Es un aviso genérico para cualquier APK.</li>
+            <li>Cuando termine, el archivo quedará listo en tu carpeta <strong>Descargas</strong>.</li>
+          </ol>
+
+          <h3>¿Quieres verificar la autenticidad del archivo?</h3>
+          <p>Compara la huella SHA-256 de tu descarga con la publicada en la sección de descarga. Puedes consultarla desde el propio teléfono con un gestor de archivos que muestre la suma SHA-256 en «Propiedades». Si coinciden carácter a carácter, el archivo es idéntico al original.</p>
+        </section>
+
+        <!-- 3. Instálalo -->
+        <section class="prose-section" id="paso-3">
+          <h2>3. Instálalo en el teléfono</h2>
+          <ol>
+            <li>Toca la notificación de descarga completada, o entra en <strong>Archivos → Descargas</strong> y abre <code>NotchSpot-1.21.0-android11+.apk</code>.</li>
+            <li>Si es tu primera vez instalando un APK, Android bloqueará la fuente por defecto. Toca <strong>Ajustes</strong>, activa <strong>Permitir de esta fuente</strong> (o <strong>Instalar apps desconocidas</strong>) y regresa atrás.</li>
+            <li>Pulsa <strong>Instalar</strong>.</li>
+            <li>Si aparece un aviso de seguridad indicando que el app no es conocida o sugiriendo analizarla, verifica que la bajaste desde esta página y toca <strong>Instalar de todos modos</strong> (en algunos modelos debes abrir primero <strong>Más detalles</strong>).</li>
+            <li>En Xiaomi, Redmi y POCO puede mostrarse un análisis rápido del sistema; espera un momento y pulsa <strong>Instalar</strong>.</li>
+            <li>Al terminar, toca <strong>Abrir</strong>.</li>
+          </ol>
+
+          <div class="callout callout--info">
+            <svg class="callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <div class="callout__body">
+              <p><strong>Consejo:</strong> usa el instalador nativo de Android (desde la notificación o la app Archivos). Otros instaladores de terceros pueden fallar con este formato.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Concede los permisos -->
+        <section class="prose-section" id="paso-4">
+          <h2>4. Concede los permisos en «Primeros pasos»</h2>
+          <p>Al abrir NotchSpot por primera vez arranca <strong>Primeros pasos</strong>, un asistente que te acompaña por cada permiso y te ayuda a colocar la isla. Puedes volver a abrirlo siempre que quieras en <strong>Ayuda → Repetir el tutorial</strong>.</p>
+
+          <div class="prose-with-phone">
+            <div>
+              <h3>4.1 Accesibilidad (obligatorio)</h3>
+              <p>Permite mostrar la isla por encima de la barra de estado y ocultarla automáticamente en juegos, vídeos a pantalla completa o las apps que elijas. No lee el contenido de tus apps.</p>
+              <ol>
+                <li>Dentro del app, toca <strong>Accesibilidad</strong> para ir directo a los ajustes de Android.</li>
+                <li>Busca <strong>NotchSpot</strong> (suele aparecer en <strong>Apps descargadas</strong> o <strong>Servicios instalados</strong>) y actívalo.</li>
+              </ol>
+            </div>
+
+            <figure class="phone phone--compact">
+              <div class="phone__screen-wrap">
+                <img class="phone__screen only-dark" src="../assets/pantallas/oscuro/webp/13-ayuda-540w.webp" srcset="../assets/pantallas/oscuro/webp/13-ayuda-540w.webp 540w, ../assets/pantallas/oscuro/webp/13-ayuda.webp 1080w" sizes="280px" width="1080" height="2340" loading="lazy" alt="Pantalla de ayuda de NotchSpot con tutorial y preguntas frecuentes">
+                <img class="phone__screen only-light" src="../assets/pantallas/claro/webp/13-ayuda-540w.webp" srcset="../assets/pantallas/claro/webp/13-ayuda-540w.webp 540w, ../assets/pantallas/claro/webp/13-ayuda.webp 1080w" sizes="280px" width="1080" height="2340" loading="lazy" alt="Pantalla de ayuda de NotchSpot con tutorial y preguntas frecuentes">
+              </div>
+              <img class="phone__frame only-dark" src="../assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+              <img class="phone__frame only-light" src="../assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+            </figure>
+          </div>
+
+          <div class="callout callout--warning">
+            <svg class="callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <div class="callout__body">
+              <p><strong>¿Ves el aviso «Ajuste restringido»?</strong> Es una protección estándar de Android 13 o superior para apps instaladas desde APK:</p>
+              <ol class="mt-4">
+                <li>Abre <strong>Ajustes → Aplicaciones → NotchSpot</strong>.</li>
+                <li>Toca el botón <strong>⋮</strong> en la esquina superior derecha y selecciona <strong>Permitir ajustes restringidos</strong>. Confirma con tu huella o PIN.</li>
+                <li>Regresa a Accesibilidad y activa NotchSpot.</li>
+              </ol>
+              <p class="mt-4">Si Android bloquea el interruptor, el propio app detecta el caso y te muestra este paso en pantalla.</p>
+            </div>
+          </div>
+
+          <h3>4.2 Acceso a notificaciones (obligatorio)</h3>
+          <p>Necesario para que la isla muestre tus mensajes, controles de música, llamadas, temporizadores e indicaciones de navegación.</p>
+          <ol>
+            <li>En NotchSpot, pulsa <strong>Acceso a notificaciones</strong>.</li>
+            <li>Activa <strong>NotchSpot</strong> y acepta el diálogo de confirmación.</li>
+            <li>Si aparece «Ajuste restringido», aplica exactamente el mismo paso que en 4.1.</li>
+          </ol>
+
+          <h3>4.3 Batería sin restricciones (recomendado)</h3>
+          <p>Pulsa <strong>Batería</strong> en la lista de permisos y selecciona <strong>Sin restricciones</strong> (o <strong>Permitir</strong>) para que Android no detenga la isla cuando bloqueas la pantalla.</p>
+
+          <h3>4.4 Permisos opcionales</h3>
+          <p>NotchSpot solo los pide si activas la función correspondiente:</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Permiso</th>
+                  <th scope="col">Qué desbloquea</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Micrófono</td><td>Visualizador «al ritmo del audio» (solo lee el pulso; nunca graba)</td></tr>
+                <tr><td>Calendario</td><td>Tarjeta con tu próximo evento</td></tr>
+                <tr><td>Bluetooth</td><td>Aviso de auriculares conectados y su batería</td></tr>
+                <tr><td>Modificar ajustes del sistema</td><td>Control de brillo desde el panel rápido</td></tr>
+                <tr><td>Notificaciones</td><td>Notificación fija de Protección máxima</td></tr>
+                <tr><td>Mostrar sobre otras apps</td><td>Modo alternativo sin Accesibilidad</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. Xiaomi, Redmi y POCO -->
+        <section class="prose-section" id="paso-5">
+          <h2>5. Ajuste recomendado para Xiaomi, Redmi y POCO (HyperOS)</h2>
+          <div class="prose-with-phone">
+            <div>
+              <p>HyperOS suele cerrar procesos en segundo plano de forma muy estricta. Para que tu isla no desaparezca nunca, entra en <strong>Permisos y guía Xiaomi</strong> dentro del app y completa estos 5 puntos:</p>
+              <ol>
+                <li><strong>Batería → Sin restricciones.</strong></li>
+                <li><strong>Inicio automático → activado.</strong></li>
+                <li><strong>Candado en Recientes:</strong> abre tus apps recientes, mantén pulsada la tarjeta de NotchSpot y toca el icono del <strong>candado</strong>.</li>
+                <li><strong>Liberar memoria al bloquear → Nunca</strong> (si aparece en tu versión de HyperOS).</li>
+                <li>Activa <strong>Protección máxima</strong> dentro de NotchSpot para mantener una notificación fija que protege el servicio.</li>
+              </ol>
+              <p>Si algún día se detiene igual, abre <strong>Permisos y guía Xiaomi → Historial de permisos y cierres</strong>: te mostrará qué parte del sistema la cerró y qué opción revisar.</p>
+            </div>
+
+            <figure class="phone phone--compact">
+              <div class="phone__screen-wrap">
+                <img class="phone__screen only-dark" src="../assets/pantallas/oscuro/webp/09-bateria-540w.webp" srcset="../assets/pantallas/oscuro/webp/09-bateria-540w.webp 540w, ../assets/pantallas/oscuro/webp/09-bateria.webp 1080w" sizes="280px" width="1080" height="2340" loading="lazy" alt="Pantalla de batería de NotchSpot con los modos de energía">
+                <img class="phone__screen only-light" src="../assets/pantallas/claro/webp/09-bateria-540w.webp" srcset="../assets/pantallas/claro/webp/09-bateria-540w.webp 540w, ../assets/pantallas/claro/webp/09-bateria.webp 1080w" sizes="280px" width="1080" height="2340" loading="lazy" alt="Pantalla de batería de NotchSpot con los modos de energía">
+              </div>
+              <img class="phone__frame only-dark" src="../assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+              <img class="phone__frame only-light" src="../assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+            </figure>
+          </div>
+        </section>
+
+        <!-- 6. Prueba y calibra -->
+        <section class="prose-section" id="paso-6">
+          <h2>6. Prueba y calibra la isla</h2>
+          <div class="prose-with-phone">
+            <div>
+              <p>Desde <strong>Inicio</strong>, toca <strong>Probar la isla</strong> para simular música, mensajes, temporizadores y llamadas y comprobar al momento cómo se comportan en tu pantalla.</p>
+              <p>Si quieres ajustar el encaje alrededor del lente, abre <strong>Píldora en reposo → Calibrar la píldora</strong> y afina el tamaño y la posición mirando directamente a tu cámara.</p>
+            </div>
+
+            <figure class="phone phone--compact">
+              <div class="phone__screen-wrap">
+                <img class="phone__screen only-dark" src="../assets/pantallas/oscuro/webp/12-calibrar-540w.webp" srcset="../assets/pantallas/oscuro/webp/12-calibrar-540w.webp 540w, ../assets/pantallas/oscuro/webp/12-calibrar.webp 1080w" sizes="280px" width="1080" height="2340" loading="lazy" alt="Asistente para calibrar la píldora alrededor de la cámara">
+                <img class="phone__screen only-light" src="../assets/pantallas/claro/webp/12-calibrar-540w.webp" srcset="../assets/pantallas/claro/webp/12-calibrar-540w.webp 540w, ../assets/pantallas/claro/webp/12-calibrar.webp 1080w" sizes="280px" width="1080" height="2340" loading="lazy" alt="Asistente para calibrar la píldora alrededor de la cámara">
+              </div>
+              <img class="phone__frame only-dark" src="../assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+              <img class="phone__frame only-light" src="../assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+            </figure>
+          </div>
+        </section>
+
+        <!-- 7. Actualizar, volver atrás y desinstalar -->
+        <section class="prose-section" id="paso-7">
+          <h2>7. Actualizar, volver atrás o desinstalar</h2>
+          <div class="prose-with-phone">
+            <div>
+              <p><strong>Actualizar:</strong> descarga el APK nuevo desde esta página e instálalo encima. Tus ajustes y perfiles se conservan intactos. Como NotchSpot no tiene acceso a Internet, no busca actualizaciones por sí sola.</p>
+
+              <p><strong>Volver a una versión anterior:</strong> Android impide instalar una versión más vieja encima de una más reciente. Hazlo en este orden para no perder tu configuración:</p>
+              <ol>
+                <li>Abre <strong>Copia de seguridad → Guardar copia ahora</strong>.</li>
+                <li>Desinstala NotchSpot.</li>
+                <li>Instala el APK de la versión anterior.</li>
+                <li>Abre <strong>Copia de seguridad → Restaurar desde un archivo</strong> y elige tu copia.</li>
+              </ol>
+
+              <p><strong>Desinstalar de forma limpia:</strong> entra en <strong>Acerca de → Restaurar y desinstalar NotchSpot</strong>. Primero devuelve las notificaciones flotantes de Android a su estado original y luego abre el desinstalador. Si la desinstalas directamente desde los ajustes del sistema, quizá debas reactivar a mano las notificaciones flotantes de algunas apps.</p>
+            </div>
+
+            <figure class="phone phone--compact">
+              <div class="phone__screen-wrap">
+                <img class="phone__screen only-dark" src="../assets/pantallas/oscuro/webp/11-copia-de-seguridad-540w.webp" srcset="../assets/pantallas/oscuro/webp/11-copia-de-seguridad-540w.webp 540w, ../assets/pantallas/oscuro/webp/11-copia-de-seguridad.webp 1080w" sizes="280px" width="1080" height="2340" loading="lazy" alt="Pantalla de copia de seguridad de NotchSpot para guardar y restaurar ajustes">
+                <img class="phone__screen only-light" src="../assets/pantallas/claro/webp/11-copia-de-seguridad-540w.webp" srcset="../assets/pantallas/claro/webp/11-copia-de-seguridad-540w.webp 540w, ../assets/pantallas/claro/webp/11-copia-de-seguridad.webp 1080w" sizes="280px" width="1080" height="2340" loading="lazy" alt="Pantalla de copia de seguridad de NotchSpot para guardar y restaurar ajustes">
+              </div>
+              <img class="phone__frame only-dark" src="../assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+              <img class="phone__frame only-light" src="../assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+            </figure>
+          </div>
+        </section>
+
+        <!-- 8. Solución de problemas -->
+        <section class="prose-section" id="problemas">
+          <h2>8. Solución de problemas</h2>
+
+          <h3>«App no instalada» o «No se instaló la aplicación»</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Qué suele ocurrir</th>
+                  <th scope="col">Cómo resolverlo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tienes instalada una copia con otra firma</td>
+                  <td>Guarda una copia de seguridad, desinstala la anterior e instala el APK de esta página</td>
+                </tr>
+                <tr>
+                  <td>Intentas instalar una versión anterior sobre una nueva</td>
+                  <td>Sigue los 4 pasos de «Volver a una versión anterior»</td>
+                </tr>
+                <tr>
+                  <td>El archivo se descargó incompleto</td>
+                  <td>Vuelve a descargarlo y comprueba su huella SHA-256</td>
+                </tr>
+                <tr>
+                  <td>Falta espacio de almacenamiento</td>
+                  <td>Libera al menos 50 MB y repite la instalación</td>
+                </tr>
+                <tr>
+                  <td>Lo abriste con un instalador de terceros</td>
+                  <td>Ábrelo directamente desde <strong>Archivos → Descargas</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>«Error al analizar el paquete»</h3>
+          <p>Casi siempre significa que descargaste la edición que no corresponde a tu Android. Si tu teléfono usa Android 8, 9 o 10, baja la <strong>Edición Android 8</strong>.</p>
+
+          <h3>No veo la isla en pantalla</h3>
+          <p>Abre NotchSpot: la tarjeta superior de <strong>Inicio</strong> te dirá exactamente qué permiso falta o por qué está oculta temporalmente (un juego, pantalla completa o modo horizontal).</p>
+
+          <h3>Me salen las notificaciones duplicadas</h3>
+          <p>Entra en <strong>Notificaciones del sistema</strong> dentro del app para ocultar las flotantes nativas. En algunos modelos (en especial Android 8), la guía <strong>Manual, app por app</strong> te lleva una a una.</p>
+
+          <h3>La isla no queda centrada sobre el lente</h3>
+          <p>Usa <strong>Calibrar la píldora</strong>. Si tu pantalla tiene muesca, elige notch en U o en V dentro de <strong>Píldora en reposo → Corte de pantalla</strong>.</p>
+
+          <h3>HyperOS la cierra sola en Xiaomi</h3>
+          <p>Comprueba los 5 puntos de la sección 5 y asegúrate de tener activa <strong>Protección máxima</strong>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__bento">
+        <div class="footer__card footer__card--brand halftone-dots">
+          <div class="footer__brand-head">
+            <span class="footer__island-pill">
+              <span class="footer__island-dot" aria-hidden="true"></span>
+              <span>NotchSpot</span>
+            </span>
+            <span class="badge badge--accent">v<span data-release-version>1.21.0</span></span>
+          </div>
+          <p class="footer__tagline">Tu cámara frontal, convertida en isla.</p>
+          <div class="footer__chips">
+            <span class="badge badge--success">Software libre · GPLv3</span>
+            <span class="badge">Sin Internet</span>
+            <span class="badge">Gratis · Android 8+</span>
+          </div>
+          <div class="footer__brand-actions">
+            <a class="btn btn--primary btn--sm" href="../#descargar">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+              <span>Descargar APK</span>
+            </a>
+            <button class="btn btn--tonal btn--sm" type="button" data-sheet-open aria-label="Abrir contacto">
+              <span>Contacto</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer__card footer__card--nav">
+          <p class="footer__heading">Explorar</p>
+          <ul class="footer__links">
+            <li><a href="./" aria-current="page"><span>Cómo instalar</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+            <li><a href="../privacidad/"><span>Privacidad</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+            <li><a href="../novedades/"><span>Novedades</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+            <li><a href="../#comprobar"><span>Verificar archivos SHA-256</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer__card footer__card--creator halftone-stripes">
+          <p class="footer__heading">Creador</p>
+          <div class="footer__creator-box">
+            <a
+              class="devtag"
+              href="https://hxnzlhxrx.github.io/meuPortfolio"
+              target="_blank"
+              rel="me noopener noreferrer"
+              data-devtag-link
+              aria-label="Visitar el portafolio de gishikoDev (abre en una pestaña nueva)"
+            >
+              <span class="devtag__glow" aria-hidden="true"></span>
+              <span class="devtag__ripples" aria-hidden="true"></span>
+              <span class="devtag__logo">&lt;/gishikoDev_&gt;</span>
+              <svg class="devtag__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5h8v8"/><path d="m15 5-9 9"/></svg>
+            </a>
+            <p class="footer__muted">Desarrollo y diseño de NotchSpot</p>
+          </div>
+          <div class="footer__contact-row">
+            <span class="footer__contact-label">Contacto directo</span>
+            <a class="footer__mail-link link-animated" href="mailto:hanzlhero@gmail.com">hanzlhero@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <details class="footer__disclaimer">
+        <summary class="footer__disclaimer-summary">
+          <span class="footer__disclaimer-head">
+            <svg class="footer__disclaimer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span>Licencia GPLv3 y descargo de responsabilidad</span>
+            <span class="badge badge--warning" data-no-i18n>GPLv3 · AS IS</span>
+          </span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="footer__disclaimer-body">
+          <div class="footer__disclaimer-block">
+            <p class="footer__disclaimer-title">Licencia de software libre (GNU GPLv3)</p>
+            <p>NotchSpot es software libre y se distribuye de forma gratuita bajo los términos de la Licencia Pública General de GNU, versión 3 (GNU GPLv3). Puedes usar, estudiar, compartir y modificar este software respetando las condiciones establecidas en dicha licencia.</p>
+          </div>
+          <div class="footer__disclaimer-block">
+            <p class="footer__disclaimer-title">Descargo de responsabilidad («AS IS»)</p>
+            <p>Este software se proporciona gratuitamente «tal cual» («AS IS»), sin garantías de ningún tipo, expresas ni implícitas, incluidas las garantías de comerciabilidad, idoneidad para un propósito particular o ausencia de fallos. El usuario asume la totalidad del riesgo y de cualquier responsabilidad legal derivada de la descarga, instalación, uso o uso indebido del software; ni el autor ni posibles colaboradores serán responsables por daños directos, indirectos, incidentales, pérdida de datos o mal funcionamiento del dispositivo.</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="footer__bottom">
+        <p class="footer__license-line">Software libre bajo licencia GNU GPLv3 · Distribuido gratuitamente «AS IS».</p>
+        <p>NotchSpot no está afiliado a ningún fabricante de teléfonos. Android es una marca de Google LLC.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pestaña inferior «Contacto» (sobresale al llegar al footer) -->
+  <button class="data-tab" type="button" data-footer-tab data-sheet-open aria-label="Abrir contacto">
+    <span class="btn-mis-datos__avatar" aria-hidden="true">&lt;/&gt;</span>
+    <span>Contacto</span>
+    <svg class="data-tab__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- ==================== HOJA INFERIOR «CONTACTO» ==================== -->
+  <dialog class="sheet" id="contacto-sheet" aria-labelledby="sheet-title" closedby="any">
+    <div class="sheet__grip" data-sheet-grip>
+      <span class="sheet__handle" aria-hidden="true"></span>
+      <h2 class="sheet__title" id="sheet-title" tabindex="-1">Contacto</h2>
+      <button class="btn btn--icon sheet__close" type="button" data-sheet-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet__body">
+      <ul class="sheet__grid" role="list">
+        <!-- 1. Creador -->
+        <li class="sheet__card sheet__card--wide sheet__card--row">
+          <div class="sheet__card-copy">
+            <p class="sheet__card-label">Creador</p>
+            <p class="sheet__card-sub">Desarrollo y diseño de NotchSpot</p>
+          </div>
+          <a
+            class="devtag"
+            href="https://hxnzlhxrx.github.io/meuPortfolio"
+            target="_blank"
+            rel="me noopener noreferrer"
+            data-devtag-link
+            aria-label="Visitar el portafolio de gishikoDev (abre en una pestaña nueva)"
+          >
+            <span class="devtag__glow" aria-hidden="true"></span>
+            <span class="devtag__ripples" aria-hidden="true"></span>
+            <span class="devtag__logo">&lt;/gishikoDev_&gt;</span>
+            <svg class="devtag__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5h8v8"/><path d="m15 5-9 9"/></svg>
+          </a>
+        </li>
+
+        <!-- 2. Contacto -->
+        <li class="sheet__card sheet__card--wide sheet__card--row">
+          <div class="sheet__card-copy">
+            <p class="sheet__card-label">Contacto</p>
+            <p class="sheet__card-sub">¿Una idea o un fallo? Escríbeme: <span data-contact-value>hanzlhero@gmail.com</span></p>
+          </div>
+          <div class="sheet__card-actions">
+            <button class="btn btn--tonal sheet__btn copy-btn" type="button" data-sheet-copy="hanzlhero@gmail.com">
+              <span class="copy-btn__icons" aria-hidden="true">
+                <svg class="copy-btn__icon copy-btn__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="copy-btn__icon copy-btn__icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-copy-label>Copiar</span>
+            </button>
+            <a class="btn btn--outline sheet__btn" href="mailto:hanzlhero@gmail.com" data-contact-open>Abrir</a>
+          </div>
+        </li>
+
+        <!-- 3. Descargar -->
+        <li class="sheet__card">
+          <p class="sheet__card-label">NotchSpot <span data-release-version>1.21.0</span></p>
+          <p class="sheet__card-sub"><span data-normal-size>4,0 MB</span> · Android 8+</p>
+          <div class="sheet__card-actions">
+            <a class="btn btn--primary sheet__btn btn--block" href="../#descargar" data-sheet-close-link>Descargar</a>
+          </div>
+        </li>
+
+        <!-- 4. Comprobar firma -->
+        <li class="sheet__card">
+          <p class="sheet__card-label">Firma SHA-256</p>
+          <p class="sheet__card-mono">3e1a6eee…ca065ca</p>
+          <div class="sheet__card-actions">
+            <button class="btn btn--tonal sheet__btn btn--block copy-btn" type="button" data-sheet-copy="3e1a6eee7000d5ec4f72e875e025ed55e8b98ba8a989e6cb171d64ea8ca065ca" aria-label="Copiar certificado SHA-256">
+              <span class="copy-btn__icons" aria-hidden="true">
+                <svg class="copy-btn__icon copy-btn__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="copy-btn__icon copy-btn__icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-copy-label>Copiar</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- 5. Privacidad (tarjeta enlace) -->
+        <li class="sheet__card sheet__card--link">
+          <a class="sheet__card-anchor" href="../privacidad/">
+            <div>
+              <p class="sheet__card-label">Privacidad</p>
+              <p class="sheet__card-sub">Sin Internet</p>
+            </div>
+            <span class="sheet__card-arrow arrow-nudge" aria-hidden="true">→</span>
+          </a>
+        </li>
+
+        <!-- 6. Novedades (tarjeta enlace) -->
+        <li class="sheet__card sheet__card--link">
+          <a class="sheet__card-anchor" href="../novedades/">
+            <div>
+              <p class="sheet__card-label">Novedades</p>
+              <p class="sheet__card-sub">Versión <span data-release-version>1.21.0</span></p>
+            </div>
+            <span class="sheet__card-arrow arrow-nudge" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+      <p class="sr-only" aria-live="polite" data-sheet-live></p>
+    </div>
+  </dialog>
+
+  <a class="to-top" href="#top" data-to-top aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg>
+    <span class="to-top__label">Arriba</span>
+  </a>
+
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script type="module" src="../js/motion/loader.js"></script>
+</body>
+</html>

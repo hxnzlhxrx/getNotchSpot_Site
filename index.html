@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="es" data-releases-url="./releases.json">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NotchSpot · Tu cámara frontal, convertida en isla</title>
+  <meta name="description" content="Controla música, llamadas, temporizadores y notificaciones desde una isla interactiva alrededor de tu cámara frontal en Android. Gratis, sin anuncios y sin permiso de Internet.">
+  <meta name="theme-color" content="#1E1E2E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#E6E9EF" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://{{DOMINIO}}/">
+
+  <!-- Open Graph y tarjetas sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://{{DOMINIO}}/">
+  <meta property="og:title" content="NotchSpot · Tu cámara frontal, convertida en isla">
+  <meta property="og:description" content="Música, llamadas, temporizadores y mensajes junto a la cámara de tu Android. Gratis, sin anuncios y sin acceso a Internet.">
+  <meta property="og:image" content="https://{{DOMINIO}}/assets/og-notchspot.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La isla de NotchSpot mostrando una canción junto a la cámara de un teléfono">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NotchSpot · Tu cámara frontal, convertida en isla">
+  <meta name="twitter:description" content="Música, llamadas, temporizadores y mensajes junto a la cámara de tu Android. Gratis, sin anuncios y sin acceso a Internet.">
+  <meta name="twitter:image" content="https://{{DOMINIO}}/assets/og-notchspot.png">
+
+  <!-- Iconos y manifiesto -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/icono/notchspot.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icono/png/notchspot-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Precarga exclusiva de Inter 400 y Space Grotesk 700 -->
+  <link rel="preload" href="assets/fuentes/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fuentes/space-grotesk-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Estilos locales -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/island.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/tabs.css">
+  <link rel="stylesheet" href="css/sheet.css">
+  <link rel="stylesheet" href="css/devtag.css">
+  <link rel="stylesheet" href="css/hero-video.css">
+  <link rel="stylesheet" href="css/md3e.css">
+
+  <!-- Tema y nivel de movimiento antes del primer pintado (CSP script-src 'self') -->
+  <script src="js/early.js"></script>
+
+  <!-- Datos estructurados SoftwareApplication -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "NotchSpot",
+      "operatingSystem": "Android 8.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.21.0",
+      "fileSize": "4.0MB",
+      "url": "https://{{DOMINIO}}/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "</gishikoDev_>",
+        "url": "https://hxnzlhxrx.github.io/meuPortfolio"
+      }
+    }
+  </script>
+</head>
+<body id="top">
+  <!-- Textura de ondas (wave lines) en 3 capas de profundidad -->
+  <div class="waves" aria-hidden="true">
+    <div class="waves__layer waves__layer--far">
+      <svg class="waves__svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path class="waves__path waves__path--subtle" d="M-120,120 C160,60 420,190 720,130 C1020,70 1240,180 1560,115"/>
+        <path class="waves__path waves__path--purple" d="M-120,250 C200,180 460,310 760,245 C1060,180 1280,295 1560,235"/>
+        <path class="waves__path waves__path--subtle" d="M-120,390 C180,325 480,455 780,395 C1080,335 1290,440 1560,380"/>
+        <path class="waves__path waves__path--cyan"   d="M-120,560 C210,490 500,625 810,565 C1120,505 1300,610 1560,550"/>
+        <path class="waves__path waves__path--subtle" d="M-120,730 C190,670 470,795 790,735 C1100,675 1300,785 1560,720"/>
+      </svg>
+    </div>
+    <div class="waves__layer waves__layer--mid">
+      <svg class="waves__svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path class="waves__path waves__path--pink"   d="M-120,185 C220,245 490,115 800,180 C1110,245 1310,130 1560,190"/>
+        <path class="waves__path waves__path--purple" d="M-120,465 C240,530 520,395 820,460 C1120,525 1320,410 1560,475"/>
+        <path class="waves__path waves__path--pink"   d="M-120,660 C230,725 510,595 830,660 C1150,725 1330,615 1560,670"/>
+      </svg>
+    </div>
+    <div class="waves__layer waves__layer--near">
+      <svg class="waves__svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path class="waves__path waves__path--cyan"   d="M-120,315 C260,240 540,390 860,320 C1180,250 1350,375 1560,310"/>
+        <path class="waves__path waves__path--purple" d="M-120,810 C250,745 560,875 880,815 C1200,755 1360,860 1560,805"/>
+      </svg>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+
+  <!-- ==================== CABECERA ==================== -->
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <div class="header__actions">
+        <a class="brand" href="./" aria-label="NotchSpot, inicio">
+          <img class="brand__mark only-dark" src="assets/icono/simbolo-para-fondo-oscuro.svg" width="44" height="17" alt="" aria-hidden="true">
+          <img class="brand__mark only-light" src="assets/icono/simbolo-para-fondo-claro.svg" width="44" height="17" alt="" aria-hidden="true">
+          <span>NotchSpot</span>
+        </a>
+        <span class="mobile-section-pill" data-mobile-section aria-hidden="true">
+          <span class="mobile-section-pill__dot"></span>
+          <span data-mobile-section-text></span>
+        </span>
+      </div>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <span class="nav-desktop__ind" aria-hidden="true"></span>
+        <a href="#funciones">Qué hace</a>
+        <a href="instalar/">Cómo instalar</a>
+        <a href="privacidad/">Privacidad</a>
+        <a href="novedades/">Novedades</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang-picker" data-lang-picker>
+          <button class="lang-picker__btn" type="button" data-lang-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Cambiar idioma">
+            <svg class="lang-picker__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span data-lang-code data-no-i18n>ES</span>
+            <svg class="lang-picker__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <ul class="lang-picker__menu" role="listbox" data-lang-menu data-no-i18n aria-label="Seleccionar idioma">
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="es" aria-selected="true"><span>Español</span><span class="lang-picker__tag">ES</span></button></li>
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="en" aria-selected="false"><span>English</span><span class="lang-picker__tag">EN</span></button></li>
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="fr" aria-selected="false"><span>Français</span><span class="lang-picker__tag">FR</span></button></li>
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="pt-BR" aria-selected="false"><span>Português</span><span class="lang-picker__tag">PT</span></button></li>
+          </ul>
+        </div>
+
+        <button class="btn btn--icon" type="button" data-theme-toggle aria-label="Cambiar a tema claro">
+          <svg class="only-dark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="only-light" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <a class="btn btn--primary btn--sm" href="#descargar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>
+          </svg>
+          <span class="header__cta-label-short">APK</span>
+          <span class="header__cta-label-full">Descargar</span>
+        </a>
+
+        <button class="btn btn--icon menu-toggle" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú móvil a pantalla completa -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <div class="mobile-menu__top">
+      <a class="brand" href="./">
+        <img class="brand__mark only-dark" src="assets/icono/simbolo-para-fondo-oscuro.svg" width="44" height="17" alt="" aria-hidden="true">
+        <img class="brand__mark only-light" src="assets/icono/simbolo-para-fondo-claro.svg" width="44" height="17" alt="" aria-hidden="true">
+        <span>NotchSpot</span>
+      </a>
+      <button class="btn btn--icon" type="button" data-menu-close aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6l-12 12"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Menú móvil">
+      <a href="#funciones">Qué hace</a>
+      <a href="instalar/">Cómo instalar</a>
+      <a href="privacidad/">Privacidad</a>
+      <a href="novedades/">Novedades</a>
+      <button class="btn btn--outline btn--lg btn--block" type="button" data-sheet-open aria-label="Abrir contacto">
+        <span class="btn-mis-datos__avatar" aria-hidden="true">&lt;/&gt;</span>
+        <span>Contacto</span>
+      </button>
+      <div class="mobile-lang" role="group" aria-label="Seleccionar idioma" data-no-i18n>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="es" aria-pressed="true">ES</button>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="en" aria-pressed="false">EN</button>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="fr" aria-pressed="false">FR</button>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="pt-BR" aria-pressed="false">PT</button>
+      </div>
+    </nav>
+    <div class="mobile-menu__cta">
+      <a class="btn btn--primary btn--lg btn--block" href="#descargar">Descargar para Android</a>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <!-- ==================== HERO PRINCIPAL: VÍDEO SHOWCASE ==================== -->
+    <section class="hero-video" id="hero-video" data-nav-label="" aria-label="Presentación en vídeo de NotchSpot">
+      <div class="hero-video__stage">
+        <video
+          class="hero-video__media"
+          data-hero-video
+          data-src-es="assets/videos/NotchSpot-showcase-web-1920x1200-h265-ES.mp4"
+          data-src-en="assets/videos/NotchSpot-showcase-web-1920x1200-h265-EN.mp4"
+          data-src-fr="assets/videos/NotchSpot-showcase-web-1920x1200-h265-FR.mp4"
+          data-src-pt="assets/videos/NotchSpot-showcase-web-1920x1200-h265-PT.mp4"
+          src="assets/videos/NotchSpot-showcase-web-1920x1200-h265-ES.mp4"
+          poster="assets/fondos/webp/web-oscuro.webp"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        ></video>
+        <div class="hero-video__scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-video__dock-wrap">
+        <div class="hero-video__dock">
+          <div class="hero-video__actions">
+            <a class="btn btn--primary btn--lg" href="#descargar" data-hero-cta>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>
+              </svg>
+              <span>Descargar para Android</span>
+            </a>
+            <a class="btn btn--outline btn--lg" href="instalar/">Ver cómo se instala</a>
+          </div>
+
+          <span class="hero-video__divider" aria-hidden="true"></span>
+
+          <div class="hero-video__controls">
+            <button
+              class="btn btn--icon hero-video__ctrl hero-video__ctrl--audio"
+              type="button"
+              data-video-audio
+              aria-pressed="false"
+              aria-label="Activar audio"
+              title="Activar audio"
+            >
+              <svg data-audio-off viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+              <svg class="hidden" data-audio-on viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <span class="hero-video__ctrl-label" data-audio-label>Activar audio</span>
+            </button>
+
+            <button
+              class="btn btn--icon hero-video__ctrl"
+              type="button"
+              data-video-play
+              aria-pressed="false"
+              aria-label="Pausar vídeo"
+              title="Pausar vídeo"
+            >
+              <svg data-video-icon-pause viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1.5"/>
+                <rect x="14" y="5" width="4" height="14" rx="1.5"/>
+              </svg>
+              <svg class="hidden" data-video-icon-play viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div data-hero-sentinel aria-hidden="true"></div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><span class="seam__pill"></span></div>
+
+    <!-- ==================== SECCIÓN SECUNDARIA: DEMO INTERACTIVA DE LA ISLA ==================== -->
+    <section class="hero hero--secondary halftone-dots" id="hero" data-nav-label="La isla" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <img class="only-dark" src="assets/fondos/webp/web-oscuro.webp" width="2560" height="1440" alt="" fetchpriority="high">
+        <img class="only-light" src="assets/fondos/webp/web-claro.webp" width="2560" height="1440" alt="" fetchpriority="high">
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="hero__kicker">
+            <span class="hero__kicker-dot" aria-hidden="true"></span>
+            <span>Versión <span data-release-version>1.21.0</span> · Gratis · 6 idiomas</span>
+          </span>
+
+          <h1 class="hero__title" id="hero-title">
+            Tu cámara frontal,
+            <span class="hero__title-accent">convertida en isla.</span>
+          </h1>
+
+          <p class="hero__lead">
+            Controla tu música, contesta llamadas, vigila temporizadores y responde mensajes desde una píldora viva alrededor del lente. Un toque la abre; un gesto la aparta.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#descargar" data-hero-cta>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>
+              </svg>
+              <span>Descargar para Android</span>
+            </a>
+            <a class="btn btn--outline btn--lg" href="instalar/">Ver cómo se instala</a>
+          </div>
+
+          <ul class="hero__trust" aria-label="Datos clave de NotchSpot">
+            <li class="hero__trust-item">
+              <span class="hero__trust-label">Sin permiso de Internet</span>
+              <span class="hero__trust-sub">Nada sale de tu teléfono</span>
+            </li>
+            <li class="hero__trust-item">
+              <span class="hero__trust-label"><span data-normal-size>4,0 MB</span> · Sin anuncios</span>
+              <span class="hero__trust-sub">Sin cuentas ni rastreadores</span>
+            </li>
+            <li class="hero__trust-item">
+              <span class="hero__trust-label" data-hero-meta>Android 11 o superior</span>
+              <span class="hero__trust-sub"><a class="link-animated" href="#descargar">¿Android 8, 9 o 10? Usa la edición ligera</a></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__visual px-hero-exit">
+          <div class="phone" id="hero-phone" role="img" aria-label="Demostración interactiva de NotchSpot: la isla aparece desde la cámara frontal y muestra música, un mensaje de Ana y un temporizador">
+            <div class="phone__screen-wrap">
+              <img
+                class="phone__screen only-dark"
+                src="assets/fondos/webp/telefono-oscuro-540w.webp"
+                srcset="assets/fondos/webp/telefono-oscuro-540w.webp 540w, assets/fondos/webp/telefono-oscuro.webp 1080w"
+                sizes="(max-width: 600px) 84vw, 320px"
+                width="1080"
+                height="2340"
+                alt=""
+                aria-hidden="true"
+                fetchpriority="high"
+              >
+              <img
+                class="phone__screen only-light"
+                src="assets/fondos/webp/telefono-claro-540w.webp"
+                srcset="assets/fondos/webp/telefono-claro-540w.webp 540w, assets/fondos/webp/telefono-claro.webp 1080w"
+                sizes="(max-width: 600px) 84vw, 320px"
+                width="1080"
+                height="2340"
+                alt=""
+                aria-hidden="true"
+                fetchpriority="high"
+              >
+
+              <div class="phone__clock" aria-hidden="true">
+                <span class="phone__clock-time">12:30</span>
+                <span class="phone__clock-date">Lunes, 21 dic</span>
+              </div>
+
+              <!-- Isla dibujada en HTML/CSS puro -->
+              <div class="island-stage" aria-hidden="true">
+                <div class="island" id="hero-island" data-state="music" data-phase="enter" data-paused="false">
+                  <div class="island__rim"></div>
+                  <div class="island__fill"></div>
+                  <span class="island__camera"></span>
+
+                  <div class="island__layer island__music">
+                    <span class="island__cover"></span>
+                    <span class="island__eq">
+                      <span class="island__dot"></span>
+                      <span class="island__dot"></span>
+                      <span class="island__dot"></span>
+                      <span class="island__dot"></span>
+                      <span class="island__dot"></span>
+                    </span>
+                  </div>
+
+                  <div class="island__layer island__timer">
+                    <svg class="island__timer-icon" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9 2h6v2H9V2zm3 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-1-11v5h2v-5h-2z"/>
+                    </svg>
+                    <span class="island__timer-val">4:28</span>
+                  </div>
+
+                  <div class="island__layer island__card">
+                    <div class="island__card-head">
+                      <span class="island__avatar">A</span>
+                      <div class="island__card-copy">
+                        <div class="island__card-meta">
+                          <span class="island__sender">Ana</span>
+                          <span class="island__time">ahora</span>
+                        </div>
+                        <p class="island__msg">¿Nos vemos a las 8? Ya reservé en el sitio de siempre.</p>
+                      </div>
+                    </div>
+                    <div class="island__card-actions">
+                      <span class="island__chip">Marcar como leído</span>
+                      <span class="island__chip island__chip--primary">Responder</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <img class="phone__frame only-dark" src="assets/telefono/marco-oscuro.svg" width="1156" height="2400" alt="" aria-hidden="true">
+            <img class="phone__frame only-light" src="assets/telefono/marco-claro.svg" width="1156" height="2400" alt="" aria-hidden="true">
+          </div>
+
+          <div class="hero__phone-controls">
+            <div class="island-switcher glass" role="group" aria-label="Probar estados de la isla">
+              <button class="island-switcher__btn" type="button" data-island-jump="music" aria-pressed="true">Música</button>
+              <button class="island-switcher__btn" type="button" data-island-jump="card" aria-pressed="false">Mensaje</button>
+              <button class="island-switcher__btn" type="button" data-island-jump="timer" aria-pressed="false">Temporizador</button>
+            </div>
+            <button class="btn btn--icon glass" type="button" data-island-toggle aria-label="Pausar la animación" title="Pausar la animación" aria-pressed="false">
+              <svg data-icon-pause viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1.5"/>
+                <rect x="14" y="5" width="4" height="14" rx="1.5"/>
+              </svg>
+              <svg class="hidden" data-icon-play viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
+              </svg>
+            </button>
+            <p class="island-state-caption" data-island-state-text>Música sonando</p>
+          </div>
+
+          <!-- Miniaturas estáticas visibles con prefers-reduced-motion o nivel quieto -->
+          <div class="hero__reduced-thumbs" aria-label="Estados de la isla">
+            <figure class="hero__thumb">
+              <img class="only-dark" src="assets/isla/recortada/oscuro/webp/01-reposo.webp" width="323" height="140" loading="lazy" alt="La isla en reposo: una píldora negra alrededor de la cámara">
+              <img class="only-light" src="assets/isla/recortada/claro/webp/01-reposo.webp" width="323" height="140" loading="lazy" alt="La isla en reposo: una píldora negra alrededor de la cámara">
+              <figcaption>Reposo</figcaption>
+            </figure>
+            <figure class="hero__thumb">
+              <img class="only-dark" src="assets/isla/recortada/oscuro/webp/03-musica-540w.webp" srcset="assets/isla/recortada/oscuro/webp/03-musica-540w.webp 540w, assets/isla/recortada/oscuro/webp/03-musica.webp 723w" sizes="110px" width="723" height="140" loading="lazy" alt="La isla con una canción sonando: carátula a la izquierda y visualizador a la derecha">
+              <img class="only-light" src="assets/isla/recortada/claro/webp/03-musica-540w.webp" srcset="assets/isla/recortada/claro/webp/03-musica-540w.webp 540w, assets/isla/recortada/claro/webp/03-musica.webp 723w" sizes="110px" width="723" height="140" loading="lazy" alt="La isla con una canción sonando: carátula a la izquierda y visualizador a la derecha">
+              <figcaption>Música</figcaption>
+            </figure>
+            <figure class="hero__thumb">
+              <img class="only-dark" src="assets/isla/recortada/oscuro/webp/12-notificacion-540w.webp" srcset="assets/isla/recortada/oscuro/webp/12-notificacion-540w.webp 540w, assets/isla/recortada/oscuro/webp/12-notificacion.webp 1074w" sizes="110px" width="1074" height="367" loading="lazy" alt="Tarjeta de notificación de un mensaje de Ana, con Responder y Marcar como leído">
+              <img class="only-light" src="assets/isla/recortada/claro/webp/12-notificacion-540w.webp" srcset="assets/isla/recortada/claro/webp/12-notificacion-540w.webp 540w, assets/isla/recortada/claro/webp/12-notificacion.webp 1074w" sizes="110px" width="1074" height="367" loading="lazy" alt="Tarjeta de notificación de un mensaje de Ana, con Responder y Marcar como leído">
+              <figcaption>Mensaje</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><span class="seam__pill"></span></div>
+
+    <!-- ==================== FUNCIONES: RECORRIDO + 12 MOSAICOS BENTO ==================== -->
+    <section class="section" id="funciones" data-nav-label="Qué hace" aria-labelledby="funciones-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow reveal">QUÉ HACE</span>
+          <h2 class="section-title reveal reveal--2" id="funciones-title">Todo lo que importa, sin salir de lo que haces</h2>
+          <p class="section-lead reveal reveal--3">La isla cambia de forma según lo que ocurre en tu teléfono. Tócala para desplegar la tarjeta, mantenla pulsada para abrir tus atajos o deslízala para apartarla.</p>
+        </header>
+
+        <!-- Pestañas deslizables «Mírala en acción» (PROMPT_ANIMACIONES §3) -->
+        <div class="tour reveal reveal--2" data-tour>
+          <div class="tour__head">
+            <h3 class="tour__title">Mírala en acción</h3>
+            <p class="tour__hint">Desliza o toca una pestaña</p>
+          </div>
+
+          <div class="tour__tabs-wrap">
+            <nav class="tour__tabs" aria-label="Recorrido por la isla">
+              <span class="tour__ind" aria-hidden="true"></span>
+              <a class="tour__tab" id="t-musica" href="#p-musica">Música</a>
+              <a class="tour__tab" id="t-notificaciones" href="#p-notificaciones">Notificaciones</a>
+              <a class="tour__tab" id="t-llamadas" href="#p-llamadas">Llamadas</a>
+              <a class="tour__tab" id="t-temporizadores" href="#p-temporizadores">Temporizadores</a>
+              <a class="tour__tab" id="t-panel" href="#p-panel">Panel rápido</a>
+              <a class="tour__tab" id="t-camara" href="#p-camara">Cámara</a>
+            </nav>
+          </div>
+
+          <div class="tour__track" data-track tabindex="-1">
+            <!-- Panel 1: Música (sin lazy para entrada rápida) -->
+            <section class="tour__panel" id="p-musica" aria-labelledby="t-musica" data-active="true">
+              <figure class="phone phone--compact tour__phone">
+                <div class="phone__screen-wrap">
+                  <img class="phone__screen only-dark" src="assets/fondos/webp/telefono-oscuro-540w.webp" srcset="assets/fondos/webp/telefono-oscuro-540w.webp 540w, assets/fondos/webp/telefono-oscuro.webp 1080w" sizes="270px" width="1080" height="2340" decoding="async" alt="" aria-hidden="true">
+                  <img class="phone__screen only-light" src="assets/fondos/webp/telefono-claro-540w.webp" srcset="assets/fondos/webp/telefono-claro-540w.webp 540w, assets/fondos/webp/telefono-claro.webp 1080w" sizes="270px" width="1080" height="2340" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-dark" src="assets/isla/completa/oscuro/webp/03-musica-540w.webp" srcset="assets/isla/completa/oscuro/webp/03-musica-540w.webp 540w, assets/isla/completa/oscuro/webp/03-musica.webp 1080w" sizes="270px" width="1080" height="215" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-light" src="assets/isla/completa/claro/webp/03-musica-540w.webp" srcset="assets/isla/completa/claro/webp/03-musica-540w.webp 540w, assets/isla/completa/claro/webp/03-musica.webp 1080w" sizes="270px" width="1080" height="215" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-state only-dark" src="assets/isla/completa/oscuro/webp/04-musica-expandida-540w.webp" srcset="assets/isla/completa/oscuro/webp/04-musica-expandida-540w.webp 540w, assets/isla/completa/oscuro/webp/04-musica-expandida.webp 1080w" sizes="270px" width="1080" height="712" decoding="async" alt="Tarjeta de música con la canción «Luces de neón», barra de progreso y controles">
+                  <img class="tour__island-state only-light" src="assets/isla/completa/claro/webp/04-musica-expandida-540w.webp" srcset="assets/isla/completa/claro/webp/04-musica-expandida-540w.webp 540w, assets/isla/completa/claro/webp/04-musica-expandida.webp 1080w" sizes="270px" width="1080" height="712" decoding="async" alt="Tarjeta de música con la canción «Luces de neón», barra de progreso y controles">
+                </div>
+                <img class="phone__frame only-dark" src="assets/telefono/marco-oscuro.svg" width="1156" height="2400" decoding="async" alt="" aria-hidden="true">
+                <img class="phone__frame only-light" src="assets/telefono/marco-claro.svg" width="1156" height="2400" decoding="async" alt="" aria-hidden="true">
+              </figure>
+              <div class="tour__text">
+                <h4>Tu música, sin cambiar de app</h4>
+                <p>Carátula, controles y barra de progreso en un toque. El color nace de la portada y el visualizador late al ritmo de lo que suena.</p>
+              </div>
+            </section>
+
+            <!-- Panel 2: Notificaciones -->
+            <section class="tour__panel" id="p-notificaciones" aria-labelledby="t-notificaciones">
+              <figure class="phone phone--compact tour__phone">
+                <div class="phone__screen-wrap">
+                  <img class="phone__screen only-dark" src="assets/fondos/webp/telefono-oscuro-540w.webp" srcset="assets/fondos/webp/telefono-oscuro-540w.webp 540w, assets/fondos/webp/telefono-oscuro.webp 1080w" sizes="270px" width="1080" height="2340" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="phone__screen only-light" src="assets/fondos/webp/telefono-claro-540w.webp" srcset="assets/fondos/webp/telefono-claro-540w.webp 540w, assets/fondos/webp/telefono-claro.webp 1080w" sizes="270px" width="1080" height="2340" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-dark" src="assets/isla/completa/oscuro/webp/01-reposo-540w.webp" srcset="assets/isla/completa/oscuro/webp/01-reposo-540w.webp 540w, assets/isla/completa/oscuro/webp/01-reposo.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-light" src="assets/isla/completa/claro/webp/01-reposo-540w.webp" srcset="assets/isla/completa/claro/webp/01-reposo-540w.webp 540w, assets/isla/completa/claro/webp/01-reposo.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-state only-dark" src="assets/isla/completa/oscuro/webp/12-notificacion-540w.webp" srcset="assets/isla/completa/oscuro/webp/12-notificacion-540w.webp 540w, assets/isla/completa/oscuro/webp/12-notificacion.webp 1080w" sizes="270px" width="1080" height="531" loading="lazy" decoding="async" alt="Tarjeta de notificación de un mensaje de Ana, con Responder y Marcar como leído">
+                  <img class="tour__island-state only-light" src="assets/isla/completa/claro/webp/12-notificacion-540w.webp" srcset="assets/isla/completa/claro/webp/12-notificacion-540w.webp 540w, assets/isla/completa/claro/webp/12-notificacion.webp 1080w" sizes="270px" width="1080" height="531" loading="lazy" decoding="async" alt="Tarjeta de notificación de un mensaje de Ana, con Responder y Marcar como leído">
+                </div>
+                <img class="phone__frame only-dark" src="assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <img class="phone__frame only-light" src="assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              </figure>
+              <div class="tour__text">
+                <h4>Mensajes a la vista, nunca en medio</h4>
+                <p>Asoman como una tarjeta limpia junto al lente. Responde al vuelo, toca una respuesta sugerida o desliza para cerrarla con opción de deshacer.</p>
+              </div>
+            </section>
+
+            <!-- Panel 3: Llamadas -->
+            <section class="tour__panel" id="p-llamadas" aria-labelledby="t-llamadas">
+              <figure class="phone phone--compact tour__phone">
+                <div class="phone__screen-wrap">
+                  <img class="phone__screen only-dark" src="assets/fondos/webp/telefono-oscuro-540w.webp" srcset="assets/fondos/webp/telefono-oscuro-540w.webp 540w, assets/fondos/webp/telefono-oscuro.webp 1080w" sizes="270px" width="1080" height="2340" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="phone__screen only-light" src="assets/fondos/webp/telefono-claro-540w.webp" srcset="assets/fondos/webp/telefono-claro-540w.webp 540w, assets/fondos/webp/telefono-claro.webp 1080w" sizes="270px" width="1080" height="2340" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-dark" src="assets/isla/completa/oscuro/webp/01-reposo-540w.webp" srcset="assets/isla/completa/oscuro/webp/01-reposo-540w.webp 540w, assets/isla/completa/oscuro/webp/01-reposo.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-light" src="assets/isla/completa/claro/webp/01-reposo-540w.webp" srcset="assets/isla/completa/claro/webp/01-reposo-540w.webp 540w, assets/isla/completa/claro/webp/01-reposo.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-state only-dark" src="assets/isla/completa/oscuro/webp/08-llamada-en-curso-540w.webp" srcset="assets/isla/completa/oscuro/webp/08-llamada-en-curso-540w.webp 540w, assets/isla/completa/oscuro/webp/08-llamada-en-curso.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="La isla durante una llamada, con la duración en verde">
+                  <img class="tour__island-state only-light" src="assets/isla/completa/claro/webp/08-llamada-en-curso-540w.webp" srcset="assets/isla/completa/claro/webp/08-llamada-en-curso-540w.webp 540w, assets/isla/completa/claro/webp/08-llamada-en-curso.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="La isla durante una llamada, con la duración en verde">
+                </div>
+                <img class="phone__frame only-dark" src="assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <img class="phone__frame only-light" src="assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              </figure>
+              <div class="tour__text">
+                <h4>Contesta sin tapar tu pantalla</h4>
+                <p>Acepta o cuelga desde arriba y mira el tiempo de llamada en vivo. Funciona tanto en llamadas normales como por internet.</p>
+              </div>
+            </section>
+
+            <!-- Panel 4: Temporizadores -->
+            <section class="tour__panel" id="p-temporizadores" aria-labelledby="t-temporizadores">
+              <figure class="phone phone--compact tour__phone">
+                <div class="phone__screen-wrap">
+                  <img class="phone__screen only-dark" src="assets/fondos/webp/telefono-oscuro-540w.webp" srcset="assets/fondos/webp/telefono-oscuro-540w.webp 540w, assets/fondos/webp/telefono-oscuro.webp 1080w" sizes="270px" width="1080" height="2340" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="phone__screen only-light" src="assets/fondos/webp/telefono-claro-540w.webp" srcset="assets/fondos/webp/telefono-claro-540w.webp 540w, assets/fondos/webp/telefono-claro.webp 1080w" sizes="270px" width="1080" height="2340" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-dark" src="assets/isla/completa/oscuro/webp/01-reposo-540w.webp" srcset="assets/isla/completa/oscuro/webp/01-reposo-540w.webp 540w, assets/isla/completa/oscuro/webp/01-reposo.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-light" src="assets/isla/completa/claro/webp/01-reposo-540w.webp" srcset="assets/isla/completa/claro/webp/01-reposo-540w.webp 540w, assets/isla/completa/claro/webp/01-reposo.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-state only-dark" src="assets/isla/completa/oscuro/webp/06-temporizador-540w.webp" srcset="assets/isla/completa/oscuro/webp/06-temporizador-540w.webp 540w, assets/isla/completa/oscuro/webp/06-temporizador.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="La isla con un temporizador en naranja">
+                  <img class="tour__island-state only-light" src="assets/isla/completa/claro/webp/06-temporizador-540w.webp" srcset="assets/isla/completa/claro/webp/06-temporizador-540w.webp 540w, assets/isla/completa/claro/webp/06-temporizador.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="La isla con un temporizador en naranja">
+                </div>
+                <img class="phone__frame only-dark" src="assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <img class="phone__frame only-light" src="assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              </figure>
+              <div class="tour__text">
+                <h4>Cuenta atrás, alarmas y agenda</h4>
+                <p>Vigila tu temporizador, detén la alarma que suena o consulta tu próximo evento del calendario sin abrir ni una sola app.</p>
+              </div>
+            </section>
+
+            <!-- Panel 5: Panel rápido -->
+            <section class="tour__panel" id="p-panel" aria-labelledby="t-panel">
+              <figure class="phone phone--compact tour__phone">
+                <div class="phone__screen-wrap">
+                  <img class="phone__screen only-dark" src="assets/fondos/webp/telefono-oscuro-540w.webp" srcset="assets/fondos/webp/telefono-oscuro-540w.webp 540w, assets/fondos/webp/telefono-oscuro.webp 1080w" sizes="270px" width="1080" height="2340" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="phone__screen only-light" src="assets/fondos/webp/telefono-claro-540w.webp" srcset="assets/fondos/webp/telefono-claro-540w.webp 540w, assets/fondos/webp/telefono-claro.webp 1080w" sizes="270px" width="1080" height="2340" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-dark" src="assets/isla/completa/oscuro/webp/01-reposo-540w.webp" srcset="assets/isla/completa/oscuro/webp/01-reposo-540w.webp 540w, assets/isla/completa/oscuro/webp/01-reposo.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-light" src="assets/isla/completa/claro/webp/01-reposo-540w.webp" srcset="assets/isla/completa/claro/webp/01-reposo-540w.webp 540w, assets/isla/completa/claro/webp/01-reposo.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-state only-dark" src="assets/isla/completa/oscuro/webp/21-panel-rapido-540w.webp" srcset="assets/isla/completa/oscuro/webp/21-panel-rapido-540w.webp 540w, assets/isla/completa/oscuro/webp/21-panel-rapido.webp 1080w" sizes="270px" width="1080" height="641" loading="lazy" decoding="async" alt="Panel rápido con linterna, silencio, captura y brillo">
+                  <img class="tour__island-state only-light" src="assets/isla/completa/claro/webp/21-panel-rapido-540w.webp" srcset="assets/isla/completa/claro/webp/21-panel-rapido-540w.webp 540w, assets/isla/completa/claro/webp/21-panel-rapido.webp 1080w" sizes="270px" width="1080" height="641" loading="lazy" decoding="async" alt="Panel rápido con linterna, silencio, captura y brillo">
+                </div>
+                <img class="phone__frame only-dark" src="assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <img class="phone__frame only-light" src="assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              </figure>
+              <div class="tour__text">
+                <h4>Atajos sin bajar la cortina</h4>
+                <p>Mantén pulsada la píldora en reposo para encender la linterna, silenciar el teléfono, ajustar el brillo o hacer una captura.</p>
+              </div>
+            </section>
+
+            <!-- Panel 6: Cámara -->
+            <section class="tour__panel" id="p-camara" aria-labelledby="t-camara">
+              <figure class="phone phone--compact tour__phone">
+                <div class="phone__screen-wrap">
+                  <img class="phone__screen only-dark" src="assets/fondos/webp/telefono-oscuro-540w.webp" srcset="assets/fondos/webp/telefono-oscuro-540w.webp 540w, assets/fondos/webp/telefono-oscuro.webp 1080w" sizes="270px" width="1080" height="2340" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="phone__screen only-light" src="assets/fondos/webp/telefono-claro-540w.webp" srcset="assets/fondos/webp/telefono-claro-540w.webp 540w, assets/fondos/webp/telefono-claro.webp 1080w" sizes="270px" width="1080" height="2340" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-dark" src="assets/isla/completa/oscuro/webp/01-reposo-540w.webp" srcset="assets/isla/completa/oscuro/webp/01-reposo-540w.webp 540w, assets/isla/completa/oscuro/webp/01-reposo.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-base only-light" src="assets/isla/completa/claro/webp/01-reposo-540w.webp" srcset="assets/isla/completa/claro/webp/01-reposo-540w.webp 540w, assets/isla/completa/claro/webp/01-reposo.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="tour__island-state only-dark" src="assets/isla/completa/oscuro/webp/02-camara-y-microfono-540w.webp" srcset="assets/isla/completa/oscuro/webp/02-camara-y-microfono-540w.webp 540w, assets/isla/completa/oscuro/webp/02-camara-y-microfono.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="La isla en reposo con los puntos verde y naranja de cámara y micrófono en uso">
+                  <img class="tour__island-state only-light" src="assets/isla/completa/claro/webp/02-camara-y-microfono-540w.webp" srcset="assets/isla/completa/claro/webp/02-camara-y-microfono-540w.webp 540w, assets/isla/completa/claro/webp/02-camara-y-microfono.webp 1080w" sizes="270px" width="1080" height="215" loading="lazy" decoding="async" alt="La isla en reposo con los puntos verde y naranja de cámara y micrófono en uso">
+                </div>
+                <img class="phone__frame only-dark" src="assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <img class="phone__frame only-light" src="assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              </figure>
+              <div class="tour__text">
+                <h4>Entérate de quién abre tu cámara</h4>
+                <p>Cuando un app enciende la cámara frontal, sale una onda, un anillo fino rodea el lente por fuera de la zona de protección y la isla te dice qué app es. Los puntos verde y naranja avisan de cámara y micrófono.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Rejilla bento de 12 mosaicos (.tile > .tile__inner para inclinación 3D) -->
+        <div class="bento">
+          <!-- 1. Música (8 cols) -->
+          <article class="tile bento__tile--8 bento__tile--wide-sm reveal">
+            <div class="tile__inner halftone-dots">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <h3 class="tile__title">Tu música, sin cambiar de app</h3>
+              <p class="tile__desc">Carátula, controles y barra de progreso en un toque. El color nace de la portada y el visualizador late al ritmo de lo que suena.</p>
+              <div class="tile__media">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/04-musica-expandida-540w.webp" srcset="assets/isla/recortada/oscuro/webp/04-musica-expandida-540w.webp 540w, assets/isla/recortada/oscuro/webp/04-musica-expandida.webp 1074w" sizes="(max-width: 600px) 90vw, 520px" width="1074" height="549" loading="lazy" alt="Tarjeta de música con la canción «Luces de neón», barra de progreso y controles">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/04-musica-expandida-540w.webp" srcset="assets/isla/recortada/claro/webp/04-musica-expandida-540w.webp 540w, assets/isla/recortada/claro/webp/04-musica-expandida.webp 1074w" sizes="(max-width: 600px) 90vw, 520px" width="1074" height="549" loading="lazy" alt="Tarjeta de música con la canción «Luces de neón», barra de progreso y controles">
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Llamadas (4 cols) -->
+          <article class="tile bento__tile--4 reveal reveal--2">
+            <div class="tile__inner halftone-stripes">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <h3 class="tile__title">Contesta sin tapar tu pantalla</h3>
+              <p class="tile__desc">Acepta o cuelga desde arriba y mira el tiempo de llamada en vivo. Funciona tanto en llamadas normales como por internet.</p>
+              <div class="tile__media tile__media--pill">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/08-llamada-en-curso-540w.webp" srcset="assets/isla/recortada/oscuro/webp/08-llamada-en-curso-540w.webp 540w, assets/isla/recortada/oscuro/webp/08-llamada-en-curso.webp 679w" sizes="(max-width: 600px) 85vw, 320px" width="679" height="140" loading="lazy" alt="La isla durante una llamada, con la duración en verde">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/08-llamada-en-curso-540w.webp" srcset="assets/isla/recortada/claro/webp/08-llamada-en-curso-540w.webp 540w, assets/isla/recortada/claro/webp/08-llamada-en-curso.webp 679w" sizes="(max-width: 600px) 85vw, 320px" width="679" height="140" loading="lazy" alt="La isla durante una llamada, con la duración en verde">
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Notificaciones (4 cols) -->
+          <article class="tile bento__tile--4 reveal">
+            <div class="tile__inner halftone-dots">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <h3 class="tile__title">Mensajes a la vista, nunca en medio</h3>
+              <p class="tile__desc">Asoman como una tarjeta limpia junto al lente. Responde al vuelo, toca una respuesta sugerida o desliza para cerrarla con opción de deshacer.</p>
+              <div class="tile__media">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/12-notificacion-540w.webp" srcset="assets/isla/recortada/oscuro/webp/12-notificacion-540w.webp 540w, assets/isla/recortada/oscuro/webp/12-notificacion.webp 1074w" sizes="(max-width: 600px) 90vw, 340px" width="1074" height="367" loading="lazy" alt="Tarjeta de notificación de un mensaje de Ana, con Responder y Marcar como leído">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/12-notificacion-540w.webp" srcset="assets/isla/recortada/claro/webp/12-notificacion-540w.webp 540w, assets/isla/recortada/claro/webp/12-notificacion.webp 1074w" sizes="(max-width: 600px) 90vw, 340px" width="1074" height="367" loading="lazy" alt="Tarjeta de notificación de un mensaje de Ana, con Responder y Marcar como leído">
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Temporizadores (4 cols) -->
+          <article class="tile bento__tile--4 reveal reveal--2">
+            <div class="tile__inner halftone-stripes">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+              </div>
+              <h3 class="tile__title">Cuenta atrás, alarmas y agenda</h3>
+              <p class="tile__desc">Vigila tu temporizador, detén la alarma que suena o consulta tu próximo evento del calendario sin abrir ni una sola app.</p>
+              <div class="tile__media">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/07-temporizador-expandido-540w.webp" srcset="assets/isla/recortada/oscuro/webp/07-temporizador-expandido-540w.webp 540w, assets/isla/recortada/oscuro/webp/07-temporizador-expandido.webp 1074w" sizes="(max-width: 600px) 90vw, 340px" width="1074" height="422" loading="lazy" alt="Tarjeta de temporizador con los botones Pausar y Cancelar">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/07-temporizador-expandido-540w.webp" srcset="assets/isla/recortada/claro/webp/07-temporizador-expandido-540w.webp 540w, assets/isla/recortada/claro/webp/07-temporizador-expandido.webp 1074w" sizes="(max-width: 600px) 90vw, 340px" width="1074" height="422" loading="lazy" alt="Tarjeta de temporizador con los botones Pausar y Cancelar">
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Navegación (4 cols) -->
+          <article class="tile bento__tile--4 reveal reveal--3">
+            <div class="tile__inner halftone-dots">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              </div>
+              <h3 class="tile__title">Tu próximo giro, siempre arriba</h3>
+              <p class="tile__desc">La siguiente maniobra y la distancia exacta flotan junto a la cámara mientras cambias de app.</p>
+              <div class="tile__media">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/11-navegacion-expandida-540w.webp" srcset="assets/isla/recortada/oscuro/webp/11-navegacion-expandida-540w.webp 540w, assets/isla/recortada/oscuro/webp/11-navegacion-expandida.webp 1074w" sizes="(max-width: 600px) 90vw, 340px" width="1074" height="367" loading="lazy" alt="Tarjeta de navegación: gira a la derecha en 250 metros">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/11-navegacion-expandida-540w.webp" srcset="assets/isla/recortada/claro/webp/11-navegacion-expandida-540w.webp 540w, assets/isla/recortada/claro/webp/11-navegacion-expandida.webp 1074w" sizes="(max-width: 600px) 90vw, 340px" width="1074" height="367" loading="lazy" alt="Tarjeta de navegación: gira a la derecha en 250 metros">
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Códigos de verificación (8 cols) -->
+          <article class="tile bento__tile--8 bento__tile--wide-sm reveal">
+            <div class="tile__inner halftone-stripes">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h3 class="tile__title">Códigos de acceso en un solo toque</h3>
+              <p class="tile__desc">En cuanto llega un código de verificación, la isla lo separa del mensaje y te deja copiarlo al instante sin salir del formulario.</p>
+              <div class="tile__media">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/15-codigo-de-verificacion-540w.webp" srcset="assets/isla/recortada/oscuro/webp/15-codigo-de-verificacion-540w.webp 540w, assets/isla/recortada/oscuro/webp/15-codigo-de-verificacion.webp 1074w" sizes="(max-width: 600px) 90vw, 520px" width="1074" height="455" loading="lazy" alt="Notificación con un código de verificación y el botón para copiarlo">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/15-codigo-de-verificacion-540w.webp" srcset="assets/isla/recortada/claro/webp/15-codigo-de-verificacion-540w.webp 540w, assets/isla/recortada/claro/webp/15-codigo-de-verificacion.webp 1074w" sizes="(max-width: 600px) 90vw, 520px" width="1074" height="455" loading="lazy" alt="Notificación con un código de verificación y el botón para copiarlo">
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Panel rápido (4 cols) -->
+          <article class="tile bento__tile--4 reveal reveal--2">
+            <div class="tile__inner halftone-dots">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <h3 class="tile__title">Atajos sin bajar la cortina</h3>
+              <p class="tile__desc">Mantén pulsada la píldora en reposo para encender la linterna, silenciar el teléfono, ajustar el brillo o hacer una captura.</p>
+              <div class="tile__media">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/21-panel-rapido-540w.webp" srcset="assets/isla/recortada/oscuro/webp/21-panel-rapido-540w.webp 540w, assets/isla/recortada/oscuro/webp/21-panel-rapido.webp 1074w" sizes="(max-width: 600px) 90vw, 340px" width="1074" height="477" loading="lazy" alt="Panel rápido con linterna, silencio, captura y brillo">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/21-panel-rapido-540w.webp" srcset="assets/isla/recortada/claro/webp/21-panel-rapido-540w.webp 540w, assets/isla/recortada/claro/webp/21-panel-rapido.webp 1074w" sizes="(max-width: 600px) 90vw, 340px" width="1074" height="477" loading="lazy" alt="Panel rápido con linterna, silencio, captura y brillo">
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Cámara (6 cols) -->
+          <article class="tile bento__tile--6 reveal">
+            <div class="tile__inner halftone-stripes">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <h3 class="tile__title">Entérate de quién abre tu cámara</h3>
+              <p class="tile__desc">Cuando un app enciende la cámara frontal, sale una onda, un anillo fino rodea el lente por fuera de la zona de protección y la isla te dice qué app es. Los puntos verde y naranja avisan de cámara y micrófono.</p>
+              <div class="tile__media tile__media--pill">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/02-camara-y-microfono.webp" width="417" height="140" loading="lazy" alt="La isla en reposo con los puntos verde y naranja de cámara y micrófono en uso">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/02-camara-y-microfono.webp" width="417" height="140" loading="lazy" alt="La isla en reposo con los puntos verde y naranja de cámara y micrófono en uso">
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. A tu medida (6 cols) -->
+          <article class="tile bento__tile--6 reveal reveal--2">
+            <div class="tile__inner halftone-dots">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              </div>
+              <h3 class="tile__title">Ajústala al milímetro</h3>
+              <p class="tile__desc">Cambia tamaño, posición, colores, borde y animaciones de cada píldora. Elige entre Mocha × Drácula, claro, oscuro u OLED, y guarda tus perfiles.</p>
+              <div class="tile__media tile__media--pill">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/24-reposo-borde-de-colores.webp" width="323" height="140" loading="lazy" alt="La isla en reposo con un borde de colores">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/24-reposo-borde-de-colores.webp" width="323" height="140" loading="lazy" alt="La isla en reposo con un borde de colores">
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. Sistema (4 cols) -->
+          <article class="tile bento__tile--4 reveal">
+            <div class="tile__inner halftone-dots">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <h3 class="tile__title">Avisos del sistema al instante</h3>
+              <p class="tile__desc">Batería y carga, auriculares conectados, modo silencio, punto de acceso y descargas en curso.</p>
+              <div class="tile__media tile__media--pill">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/16-cargando-540w.webp" srcset="assets/isla/recortada/oscuro/webp/16-cargando-540w.webp 540w, assets/isla/recortada/oscuro/webp/16-cargando.webp 863w" sizes="(max-width: 600px) 85vw, 320px" width="863" height="145" loading="lazy" alt="La isla avisando de que el teléfono está cargando al 64 %">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/16-cargando-540w.webp" srcset="assets/isla/recortada/claro/webp/16-cargando-540w.webp 540w, assets/isla/recortada/claro/webp/16-cargando.webp 863w" sizes="(max-width: 600px) 85vw, 320px" width="863" height="145" loading="lazy" alt="La isla avisando de que el teléfono está cargando al 64 %">
+              </div>
+            </div>
+          </article>
+
+          <!-- 11. Dos actividades a la vez (4 cols) -->
+          <article class="tile bento__tile--4 reveal reveal--2">
+            <div class="tile__inner halftone-stripes">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="13" height="10" rx="5"/><circle cx="19" cy="12" r="3"/></svg>
+              </div>
+              <h3 class="tile__title">Dos actividades en paralelo</h3>
+              <p class="tile__desc">¿Música y temporizador a la vez? La isla se divide en dos burbujas y solo tienes que deslizar de lado para alternar.</p>
+              <div class="tile__media tile__media--pill">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/05-musica-y-temporizador-540w.webp" srcset="assets/isla/recortada/oscuro/webp/05-musica-y-temporizador-540w.webp 540w, assets/isla/recortada/oscuro/webp/05-musica-y-temporizador.webp 814w" sizes="(max-width: 600px) 85vw, 320px" width="814" height="140" loading="lazy" alt="La isla dividida: música en la píldora y un temporizador en una burbuja al lado">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/05-musica-y-temporizador-540w.webp" srcset="assets/isla/recortada/claro/webp/05-musica-y-temporizador-540w.webp 540w, assets/isla/recortada/claro/webp/05-musica-y-temporizador.webp 814w" sizes="(max-width: 600px) 85vw, 320px" width="814" height="140" loading="lazy" alt="La isla dividida: música en la píldora y un temporizador en una burbuja al lado">
+              </div>
+            </div>
+          </article>
+
+          <!-- 12. Discreta (4 cols) -->
+          <article class="tile bento__tile--4 reveal reveal--3">
+            <div class="tile__inner halftone-dots">
+              <div class="tile__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </div>
+              <h3 class="tile__title">Desaparece cuando quieres foco</h3>
+              <p class="tile__desc">Se oculta sola en juegos, vídeos a pantalla completa y las apps que elijas. En la pantalla de bloqueo viene desactivada por defecto.</p>
+              <div class="tile__media tile__media--pill">
+                <img class="only-dark px px--slow" src="assets/isla/recortada/oscuro/webp/01-reposo.webp" width="323" height="140" loading="lazy" alt="La isla en reposo: una píldora negra alrededor de la cámara">
+                <img class="only-light px px--slow" src="assets/isla/recortada/claro/webp/01-reposo.webp" width="323" height="140" loading="lazy" alt="La isla en reposo: una píldora negra alrededor de la cámara">
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><span class="seam__pill"></span></div>
+
+    <!-- ==================== HECHA PARA TU PANTALLA ==================== -->
+    <section class="section section--alt" id="pantalla" data-nav-label="Tu pantalla" aria-labelledby="pantalla-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow reveal">ADAPTADA A TU TELÉFONO</span>
+          <h2 class="section-title reveal reveal--2" id="pantalla-title">Encaja en tu pantalla a la primera</h2>
+          <p class="section-lead reveal reveal--3">Tanto si tu cámara es perforada como si tienes muesca o un Android con unos años, la isla se ajusta a tu hardware.</p>
+        </header>
+
+        <div class="screen-fit">
+          <div class="fit-cols">
+            <article class="fit-card halftone-dots reveal">
+              <h3>Cámara perforada</h3>
+              <p>Se centra sola sobre el lente. Si prefieres afinarla a tu gusto, el asistente de calibración ajusta tamaño y posición paso a paso.</p>
+            </article>
+            <article class="fit-card halftone-stripes reveal reveal--2">
+              <h3>Notch en U o en V</h3>
+              <p>Incluye un modo específico para pantallas con muesca que envuelve la forma exacta de tu notch sin taparlo.</p>
+            </article>
+            <article class="fit-card halftone-dots reveal reveal--3">
+              <h3>Android 8, 9 y 10</h3>
+              <p>Tiene una edición ligera dedicada para teléfonos anteriores a Android 11, con las funciones esenciales y solo 2,2 MB.</p>
+            </article>
+          </div>
+
+          <figure class="phone phone--compact">
+            <div class="phone__screen-wrap">
+              <img
+                class="phone__screen only-dark"
+                src="assets/pantallas/oscuro/webp/12-calibrar-540w.webp"
+                srcset="assets/pantallas/oscuro/webp/12-calibrar-540w.webp 540w, assets/pantallas/oscuro/webp/12-calibrar.webp 1080w"
+                sizes="(max-width: 600px) 78vw, 280px"
+                width="1080"
+                height="2340"
+                loading="lazy"
+                alt="Asistente para calibrar la píldora alrededor de la cámara"
+              >
+              <img
+                class="phone__screen only-light"
+                src="assets/pantallas/claro/webp/12-calibrar-540w.webp"
+                srcset="assets/pantallas/claro/webp/12-calibrar-540w.webp 540w, assets/pantallas/claro/webp/12-calibrar.webp 1080w"
+                sizes="(max-width: 600px) 78vw, 280px"
+                width="1080"
+                height="2340"
+                loading="lazy"
+                alt="Asistente para calibrar la píldora alrededor de la cámara"
+              >
+            </div>
+            <img class="phone__frame only-dark" src="assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+            <img class="phone__frame only-light" src="assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><span class="seam__pill"></span></div>
+
+    <!-- ==================== PRIVACIDAD ==================== -->
+    <section class="section" id="privacidad" data-nav-label="Privacidad" aria-labelledby="privacidad-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow reveal">PRIVACIDAD VERIFICABLE</span>
+          <h2 class="section-title reveal reveal--2" id="privacidad-title">Tus notificaciones nunca salen de tu teléfono</h2>
+        </header>
+
+        <div class="callout callout--success reveal reveal--2">
+          <svg class="callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <div class="callout__body">
+            <p><strong>NotchSpot no tiene permiso de Internet.</strong> Es una barrera del propio sistema Android: el app no puede conectarse a ningún servidor ni enviar un solo dato fuera del teléfono. Sin cuentas, sin anuncios y sin estadísticas.</p>
+            <p>Todo ocurre en tu dispositivo. Tus ajustes y tu historial (si decides activarlo) se quedan en él, y tus copias de seguridad se guardan en la carpeta que tú elijas.</p>
+          </div>
+        </div>
+
+        <h3 class="mt-6">Qué permisos pide y exactamente para qué</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Permiso</th>
+                <th scope="col">Para qué sirve</th>
+                <th scope="col">Tipo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Accesibilidad</td>
+                <td>Dibuja la isla sobre cualquier pantalla y detecta qué app está abierta para ocultarse en juegos, vídeos o las apps que elijas. No lee el contenido de tus apps.</td>
+                <td>Obligatorio</td>
+              </tr>
+              <tr>
+                <td>Acceso a notificaciones</td>
+                <td>Muestra en la isla tus avisos, música, llamadas, temporizadores y navegación paso a paso.</td>
+                <td>Obligatorio</td>
+              </tr>
+              <tr>
+                <td>Sin restricciones de batería</td>
+                <td>Evita que el sistema cierre la isla en segundo plano para ahorrar energía.</td>
+                <td>Recomendado</td>
+              </tr>
+              <tr>
+                <td>Mostrar sobre otras apps</td>
+                <td>Modo alternativo por si prefieres no activar Accesibilidad.</td>
+                <td>Opcional</td>
+              </tr>
+              <tr>
+                <td>Notificaciones</td>
+                <td>Mantiene la notificación fija de «Protección máxima» para impedir cierres del sistema.</td>
+                <td>Opcional</td>
+              </tr>
+              <tr>
+                <td>Micrófono</td>
+                <td>Solo si activas el visualizador «al ritmo del audio»: Android lo requiere para leer el pulso de lo que suena. No graba ni guarda audio.</td>
+                <td>Opcional</td>
+              </tr>
+              <tr>
+                <td>Calendario</td>
+                <td>Muestra tu próximo evento en la isla.</td>
+                <td>Opcional</td>
+              </tr>
+              <tr>
+                <td>Bluetooth</td>
+                <td>Avisa al conectar tus auriculares y muestra su nivel de batería.</td>
+                <td>Opcional</td>
+              </tr>
+              <tr>
+                <td>Modificar ajustes del sistema</td>
+                <td>Permite subir o bajar el brillo desde el panel rápido.</td>
+                <td>Opcional</td>
+              </tr>
+              <tr>
+                <td>Permisos técnicos básicos</td>
+                <td>Arrancar al encender el teléfono, vibrar, leer el estado de red para el aviso de punto de acceso (sin acceso a Internet), listar apps para filtros y desinstalar de forma limpia.</td>
+                <td>Automáticos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="privacy-footer-link">
+          <a class="btn btn--text" href="privacidad/"><span>Leer la política de privacidad completa</span> <span class="arrow-nudge" aria-hidden="true">→</span></a>
+        </p>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><span class="seam__pill"></span></div>
+
+    <!-- ==================== DESCARGA (sin parallax: lo que se lee/toca no se mueve) ==================== -->
+    <section class="section section--alt" id="descargar" data-nav-label="Descargar" aria-labelledby="descargar-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow reveal">DESCARGA DIRECTA</span>
+          <h2 class="section-title reveal reveal--2" id="descargar-title">Elige la edición para tu Android</h2>
+          <p class="section-lead reveal reveal--3">Descarga el archivo APK oficial firmado directamente desde esta página y comprueba su huella SHA-256 si quieres verificar que no ha sido modificado.</p>
+        </header>
+
+        <div class="callout callout--info download-status" data-download-status>
+          <svg class="callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <div class="callout__body">
+            <p data-download-status-text>¿No sabes qué versión de Android tienes? Revisa <strong>Ajustes → Información del teléfono → Versión de Android</strong>.</p>
+          </div>
+        </div>
+
+        <div class="download-grid">
+          <!-- Tarjeta 1: normal (Android 11+) -->
+          <article class="dl-card" id="dl-normal">
+            <div class="dl-card__head">
+              <div class="dl-card__identity">
+                <img class="dl-card__app-icon" src="assets/icono/notchspot.svg" width="48" height="48" loading="lazy" alt="" aria-hidden="true">
+                <div>
+                  <h3 class="dl-card__title">NotchSpot <span data-release-version>1.21.0</span> Android11+</h3>
+                  <p class="dl-card__sub">Para Android 11 o superior</p>
+                </div>
+              </div>
+              <span class="badge badge--accent dl-card__rec-badge">Recomendada para tu teléfono</span>
+            </div>
+
+            <a class="btn btn--primary btn--lg btn--block" href="apk/NotchSpot-1.21.0-android11+.apk" download="NotchSpot-1.21.0-android11+.apk" data-normal-link data-dl-btn>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>
+              </svg>
+              <span>Descargar APK · <span data-normal-size>4,0 MB</span></span>
+            </a>
+
+            <div class="checksum">
+              <span class="checksum__label">SHA-256</span>
+              <code class="checksum__hash" data-normal-sha256>37d444caf5e50813fe03dbbb7d08447747d35eda8e769c830434580579f11196</code>
+              <button class="btn btn--tonal btn--sm checksum__copy copy-btn" type="button" data-copy-hash="normal" data-hash-value="37d444caf5e50813fe03dbbb7d08447747d35eda8e769c830434580579f11196" aria-label="Copiar huella SHA-256 de NotchSpot 1.21.0 Android11+">
+                <span class="copy-btn__icons" aria-hidden="true">
+                  <svg class="copy-btn__icon copy-btn__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg class="copy-btn__icon copy-btn__icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span data-copy-label>Copiar</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Edición Android 8 -->
+          <article class="dl-card" id="dl-android8">
+            <div class="dl-card__head">
+              <div class="dl-card__identity">
+                <img class="dl-card__app-icon" src="assets/icono/notchspot.svg" width="48" height="48" loading="lazy" alt="" aria-hidden="true">
+                <div>
+                  <h3 class="dl-card__title">NotchSpot <span data-release-version>1.21.0</span> Android8+</h3>
+                  <p class="dl-card__sub">Para Android 8, 9 y 10</p>
+                </div>
+              </div>
+              <span class="badge badge--accent dl-card__rec-badge">Recomendada para tu teléfono</span>
+            </div>
+
+            <p class="dl-card__hint">¿Tu teléfono tiene Android 8, 9 o 10? Descarga esta edición ligera.</p>
+
+            <a class="btn btn--outline btn--lg btn--block" href="apk/NotchSpot-1.21.0-android8+.apk" download="NotchSpot-1.21.0-android8+.apk" data-android8-link data-dl-btn>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>
+              </svg>
+              <span>Descargar APK · <span data-android8-size>2,2 MB</span></span>
+            </a>
+
+            <div class="checksum">
+              <span class="checksum__label">SHA-256</span>
+              <code class="checksum__hash" data-android8-sha256>1534e2253a17170ca29c4041cd64dd862059757c3c21664c159af837db81777e</code>
+              <button class="btn btn--tonal btn--sm checksum__copy copy-btn" type="button" data-copy-hash="android8" data-hash-value="1534e2253a17170ca29c4041cd64dd862059757c3c21664c159af837db81777e" aria-label="Copiar huella SHA-256 de NotchSpot 1.21.0 Android8+">
+                <span class="copy-btn__icons" aria-hidden="true">
+                  <svg class="copy-btn__icon copy-btn__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg class="copy-btn__icon copy-btn__icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span data-copy-label>Copiar</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <p class="sr-only" aria-live="polite" data-copy-live></p>
+
+        <div class="download-extras" data-download-extras>
+          <div>
+            <div class="accordion accordion--card" id="comprobar">
+              <details class="accordion__item">
+                <summary class="accordion__summary">
+                  <span>Cómo verificar que el APK es auténtico</span>
+                  <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="accordion__content">
+                  <p>
+                    Cada archivo tiene una huella SHA-256 irrepetible. Si la de tu descarga coincide letra por letra con la de arriba, el archivo está intacto. Todas las versiones comparten el mismo certificado de firma (SHA-256 <code data-cert-sha256>3e1a6eee7000d5ec4f72e875e025ed55e8b98ba8a989e6cb171d64ea8ca065ca</code>): Android solo permite actualizar encima si la firma es idéntica.
+                  </p>
+                </div>
+              </details>
+            </div>
+            <p class="download-note">¿Ya tienes NotchSpot? Instala la nueva versión encima de la anterior y conservarás todos tus ajustes.</p>
+          </div>
+
+          <aside class="qr-card" data-qr-card aria-label="Código QR de descarga">
+            <div class="qr-card__code" data-qr-mount></div>
+            <p class="qr-card__caption">Escanéalo con tu teléfono Android</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><span class="seam__pill"></span></div>
+
+    <!-- ==================== INSTALAR EN 4 PASOS ==================== -->
+    <section class="section" id="instalar" data-nav-label="Instalar" aria-labelledby="instalar-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow reveal">INSTALACIÓN SIN RODEOS</span>
+          <h2 class="section-title reveal reveal--2" id="instalar-title">En marcha en 4 pasos, desde el teléfono</h2>
+          <p class="section-lead reveal reveal--3">Como NotchSpot se descarga directamente y no desde una tienda, Android te mostrará un par de avisos de confirmación. Es el proceso habitual.</p>
+        </header>
+
+        <ol class="steps-list">
+          <li class="step-item reveal">
+            <span class="step-item__num" aria-hidden="true">1</span>
+            <div class="step-item__card">
+              <div>
+                <h3 class="step-item__title">Descarga tu APK</h3>
+                <p class="step-item__text">Si el navegador muestra el aviso habitual de archivo APK, toca <strong>Descargar de todos modos</strong>.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="step-item reveal">
+            <span class="step-item__num" aria-hidden="true">2</span>
+            <div class="step-item__card">
+              <div>
+                <h3 class="step-item__title">Ábrelo y confirma la instalación</h3>
+                <p class="step-item__text">La primera vez, Android te pedirá activar <strong>Instalar apps desconocidas</strong> para tu navegador o gestor de archivos. Actívalo, vuelve atrás y toca <strong>Instalar</strong>.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="step-item reveal">
+            <span class="step-item__num" aria-hidden="true">3</span>
+            <div class="step-item__card step-item__card--media">
+              <div>
+                <h3 class="step-item__title">Sigue «Primeros pasos» dentro del app</h3>
+                <p class="step-item__text">El asistente te guía permiso por permiso. En Android 13 o superior, si aparece el aviso de <strong>ajustes restringidos</strong>, el propio app te señala exactamente qué opción activar.</p>
+              </div>
+              <figure class="phone phone--step">
+                <div class="phone__screen-wrap">
+                  <img class="phone__screen only-dark" src="assets/pantallas/oscuro/webp/01-inicio-540w.webp" srcset="assets/pantallas/oscuro/webp/01-inicio-540w.webp 540w, assets/pantallas/oscuro/webp/01-inicio.webp 1080w" sizes="170px" width="1080" height="2340" loading="lazy" alt="Pantalla de inicio de NotchSpot: la isla está funcionando">
+                  <img class="phone__screen only-light" src="assets/pantallas/claro/webp/01-inicio-540w.webp" srcset="assets/pantallas/claro/webp/01-inicio-540w.webp 540w, assets/pantallas/claro/webp/01-inicio.webp 1080w" sizes="170px" width="1080" height="2340" loading="lazy" alt="Pantalla de inicio de NotchSpot: la isla está funcionando">
+                </div>
+                <img class="phone__frame only-dark" src="assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+                <img class="phone__frame only-light" src="assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+              </figure>
+            </div>
+          </li>
+
+          <li class="step-item reveal">
+            <span class="step-item__num" aria-hidden="true">4</span>
+            <div class="step-item__card step-item__card--media">
+              <div>
+                <h3 class="step-item__title">¿Usas Xiaomi, Redmi o POCO?</h3>
+                <p class="step-item__text">Activa <strong>Protección máxima</strong> dentro de Permisos. NotchSpot incluye accesos directos para que HyperOS no la cierre en segundo plano.</p>
+              </div>
+              <figure class="phone phone--step">
+                <div class="phone__screen-wrap">
+                  <img class="phone__screen only-dark" src="assets/pantallas/oscuro/webp/09-bateria-540w.webp" srcset="assets/pantallas/oscuro/webp/09-bateria-540w.webp 540w, assets/pantallas/oscuro/webp/09-bateria.webp 1080w" sizes="170px" width="1080" height="2340" loading="lazy" alt="Pantalla de batería de NotchSpot con los modos de energía">
+                  <img class="phone__screen only-light" src="assets/pantallas/claro/webp/09-bateria-540w.webp" srcset="assets/pantallas/claro/webp/09-bateria-540w.webp 540w, assets/pantallas/claro/webp/09-bateria.webp 1080w" sizes="170px" width="1080" height="2340" loading="lazy" alt="Pantalla de batería de NotchSpot con los modos de energía">
+                </div>
+                <img class="phone__frame only-dark" src="assets/telefono/marco-oscuro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+                <img class="phone__frame only-light" src="assets/telefono/marco-claro.svg" width="1156" height="2400" loading="lazy" alt="" aria-hidden="true">
+              </figure>
+            </div>
+          </li>
+        </ol>
+
+        <div class="steps-cta">
+          <a class="btn btn--tonal btn--lg" href="instalar/"><span>Abrir la guía completa y solución de problemas</span> <span class="arrow-nudge" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><span class="seam__pill"></span></div>
+
+    <!-- ==================== NOVEDADES ==================== -->
+    <section class="section section--alt section--lazy-render" id="novedades" data-nav-label="Novedades" aria-labelledby="novedades-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow reveal">ÚLTIMA VERSIÓN</span>
+          <h2 class="section-title reveal reveal--2" id="novedades-title">Qué trae NotchSpot <span data-release-version>1.21.0</span></h2>
+        </header>
+
+        <article class="release-card halftone-dots reveal reveal--2">
+          <div class="release-card__meta">
+            <span class="badge badge--accent">Versión <span data-release-version>1.21.0</span></span>
+            <span class="badge">21 de diciembre de 2026</span>
+          </div>
+          <h3 class="release-card__title">Más fluida, más ligera y más rápida al abrir</h3>
+          <ul class="release-card__list">
+            <li>Animaciones más fluidas con menos carga por fotograma, especialmente en teléfonos modestos.</li>
+            <li>Las fotos, iconos y colores de las notificaciones se procesan en segundo plano para que cada tarjeta abra sin tirones.</li>
+            <li>Las alarmas y el calendario se consultan solo cuando hace falta y se actualizan al momento ante cualquier cambio.</li>
+            <li>Los ajustes se guardan sin frenar la pantalla y resisten cierres inesperados.</li>
+          </ul>
+          <div class="release-card__footer">
+            <a class="btn btn--outline" href="novedades/"><span>Ver el historial completo</span> <span class="arrow-nudge" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><span class="seam__pill"></span></div>
+
+    <!-- ==================== PREGUNTAS FRECUENTES ==================== -->
+    <section class="section section--lazy-render" id="preguntas" data-nav-label="Dudas" aria-labelledby="preguntas-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow reveal">DUDAS FRECUENTES</span>
+          <h2 class="section-title reveal reveal--2" id="preguntas-title">Respuestas claras antes de instalar</h2>
+        </header>
+
+        <div class="accordion">
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿NotchSpot es gratis de verdad?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Sí. No incluye anuncios, suscripciones ni funciones bloqueadas tras pagos dentro del app.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿Puedo fiarme de instalar un APK fuera de una tienda?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Descárgalo únicamente desde esta página y comprueba su huella SHA-256 si quieres asegurarte de que coincide al 100 %. Además, NotchSpot carece de permiso de Internet: Android le impide enviar datos fuera del teléfono.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿Por qué Android muestra un aviso de seguridad al instalar?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Android muestra ese aviso de forma automática con cualquier archivo APK descargado desde el navegador. Si lo bajaste desde aquí, confirma con <strong>Instalar de todos modos</strong>.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿NotchSpot lee o guarda mis mensajes?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Lee las notificaciones únicamente para mostrarlas en la isla, igual que la barra de notificaciones del sistema. No envía ni guarda nada fuera de tu teléfono; el historial es opcional y permanece en tu dispositivo.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿Para qué pide el permiso de Accesibilidad?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Para dibujar la isla por encima de la barra de estado y saber cuándo abres un juego o un vídeo a pantalla completa y apartarse sola. No lee el contenido de tus apps.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿Consume mucha batería?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>No. Viene con el modo <strong>Eficiente</strong> recomendado y detiene las animaciones cuando no hay actividad. Puedes revisar y ajustar su consumo en <strong>Inicio → Batería</strong>.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿Sirve para mi modelo de teléfono?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Funciona en cualquier teléfono con Android 8 o superior, tanto con cámara perforada como con notch en U o en V. Está probada sobre todo en Xiaomi con HyperOS, y puedes calibrar tamaño y posición a tu pantalla.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>La isla desaparece al rato. ¿Cómo lo evito?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Capas como HyperOS cierran apps en segundo plano de forma agresiva. Abre <strong>Permisos</strong> en NotchSpot y sigue los cuatro pasos: batería sin restricciones, inicio automático, candado en Recientes y <strong>Protección máxima</strong>.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿Aparece en la pantalla de bloqueo?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Por defecto viene apagada. Si la activas en <strong>Comportamiento</strong>, solo verás la isla: el panel rápido y el app nunca se abren sin desbloquear, y las notificaciones muestran únicamente el nombre del app.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿Cómo actualizo a una versión nueva?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Descarga el nuevo APK desde esta página e instálalo encima: mantienes todos tus ajustes. Como NotchSpot no tiene acceso a Internet, no busca actualizaciones por su cuenta.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿Puedo volver a una versión anterior?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Sí. Android no permite instalar una versión anterior sobre una nueva, así que primero guarda tus ajustes en <strong>Copia de seguridad</strong>, desinstala, instala la versión anterior y restaura tu copia.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿Cuál es la mejor forma de desinstalarla?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Entra en <strong>Acerca de → Restaurar y desinstalar NotchSpot</strong>. Así devuelve primero las notificaciones flotantes de Android a su estado original antes de abrir el desinstalador.</p>
+            </div>
+          </details>
+
+          <details class="accordion__item">
+            <summary class="accordion__summary">
+              <span>¿En qué idiomas está disponible?</span>
+              <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="accordion__content">
+              <p>Español, inglés, portugués, francés, italiano y alemán. Adopta el idioma del teléfono o el que elijas en <strong>Apariencia → Idioma</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PIE ==================== -->
+  <footer class="site-footer section--lazy-render">
+    <div class="container">
+      <div class="footer__bento">
+        <div class="footer__card footer__card--brand halftone-dots">
+          <div class="footer__brand-head">
+            <span class="footer__island-pill">
+              <span class="footer__island-dot" aria-hidden="true"></span>
+              <span>NotchSpot</span>
+            </span>
+            <span class="badge badge--accent">v<span data-release-version>1.21.0</span></span>
+          </div>
+          <p class="footer__tagline">Tu cámara frontal, convertida en isla.</p>
+          <div class="footer__chips">
+            <span class="badge badge--success">Software libre · GPLv3</span>
+            <span class="badge">Sin Internet</span>
+            <span class="badge">Gratis · Android 8+</span>
+          </div>
+          <div class="footer__brand-actions">
+            <a class="btn btn--primary btn--sm" href="#descargar">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+              <span>Descargar APK</span>
+            </a>
+            <button class="btn btn--tonal btn--sm" type="button" data-sheet-open aria-label="Abrir contacto">
+              <span>Contacto</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer__card footer__card--nav">
+          <p class="footer__heading">Explorar</p>
+          <ul class="footer__links">
+            <li><a href="instalar/"><span>Cómo instalar</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+            <li><a href="privacidad/"><span>Privacidad</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+            <li><a href="novedades/"><span>Novedades</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+            <li><a href="#comprobar"><span>Verificar archivos SHA-256</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer__card footer__card--creator halftone-stripes">
+          <p class="footer__heading">Creador</p>
+          <div class="footer__creator-box">
+            <a
+              class="devtag"
+              href="https://hxnzlhxrx.github.io/meuPortfolio"
+              target="_blank"
+              rel="me noopener noreferrer"
+              data-devtag-link
+              aria-label="Visitar el portafolio de gishikoDev (abre en una pestaña nueva)"
+            >
+              <span class="devtag__glow" aria-hidden="true"></span>
+              <span class="devtag__ripples" aria-hidden="true"></span>
+              <span class="devtag__logo">&lt;/gishikoDev_&gt;</span>
+              <svg class="devtag__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5h8v8"/><path d="m15 5-9 9"/></svg>
+            </a>
+            <p class="footer__muted">Desarrollo y diseño de NotchSpot</p>
+          </div>
+          <div class="footer__contact-row">
+            <span class="footer__contact-label">Contacto directo</span>
+            <a class="footer__mail-link link-animated" href="mailto:hanzlhero@gmail.com">hanzlhero@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <details class="footer__disclaimer">
+        <summary class="footer__disclaimer-summary">
+          <span class="footer__disclaimer-head">
+            <svg class="footer__disclaimer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span>Licencia GPLv3 y descargo de responsabilidad</span>
+            <span class="badge badge--warning" data-no-i18n>GPLv3 · AS IS</span>
+          </span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="footer__disclaimer-body">
+          <div class="footer__disclaimer-block">
+            <p class="footer__disclaimer-title">Licencia de software libre (GNU GPLv3)</p>
+            <p>NotchSpot es software libre y se distribuye de forma gratuita bajo los términos de la Licencia Pública General de GNU, versión 3 (GNU GPLv3). Puedes usar, estudiar, compartir y modificar este software respetando las condiciones establecidas en dicha licencia.</p>
+          </div>
+          <div class="footer__disclaimer-block">
+            <p class="footer__disclaimer-title">Descargo de responsabilidad («AS IS»)</p>
+            <p>Este software se proporciona gratuitamente «tal cual» («AS IS»), sin garantías de ningún tipo, expresas ni implícitas, incluidas las garantías de comerciabilidad, idoneidad para un propósito particular o ausencia de fallos. El usuario asume la totalidad del riesgo y de cualquier responsabilidad legal derivada de la descarga, instalación, uso o uso indebido del software; ni el autor ni posibles colaboradores serán responsables por daños directos, indirectos, incidentales, pérdida de datos o mal funcionamiento del dispositivo.</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="footer__bottom">
+        <p class="footer__license-line">Software libre bajo licencia GNU GPLv3 · Distribuido gratuitamente «AS IS».</p>
+        <p>NotchSpot no está afiliado a ningún fabricante de teléfonos. Android es una marca de Google LLC.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== HOJA INFERIOR «CONTACTO» ==================== -->
+  <!-- Pestaña inferior «Contacto» (sobresale al llegar al footer) -->
+  <button class="data-tab" type="button" data-footer-tab data-sheet-open aria-label="Abrir contacto">
+    <span class="btn-mis-datos__avatar" aria-hidden="true">&lt;/&gt;</span>
+    <span>Contacto</span>
+    <svg class="data-tab__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- ==================== HOJA INFERIOR «CONTACTO» ==================== -->
+  <dialog class="sheet" id="contacto-sheet" aria-labelledby="sheet-title" closedby="any">
+    <div class="sheet__grip" data-sheet-grip>
+      <span class="sheet__handle" aria-hidden="true"></span>
+      <h2 class="sheet__title" id="sheet-title" tabindex="-1">Contacto</h2>
+      <button class="btn btn--icon sheet__close" type="button" data-sheet-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet__body">
+      <ul class="sheet__grid" role="list">
+        <!-- 1. Creador -->
+        <li class="sheet__card sheet__card--wide sheet__card--row">
+          <div class="sheet__card-copy">
+            <p class="sheet__card-label">Creador</p>
+            <p class="sheet__card-sub">Desarrollo y diseño de NotchSpot</p>
+          </div>
+          <a
+            class="devtag"
+            href="https://hxnzlhxrx.github.io/meuPortfolio"
+            target="_blank"
+            rel="me noopener noreferrer"
+            data-devtag-link
+            aria-label="Visitar el portafolio de gishikoDev (abre en una pestaña nueva)"
+          >
+            <span class="devtag__glow" aria-hidden="true"></span>
+            <span class="devtag__ripples" aria-hidden="true"></span>
+            <span class="devtag__logo">&lt;/gishikoDev_&gt;</span>
+            <svg class="devtag__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5h8v8"/><path d="m15 5-9 9"/></svg>
+          </a>
+        </li>
+
+        <!-- 2. Contacto -->
+        <li class="sheet__card sheet__card--wide sheet__card--row">
+          <div class="sheet__card-copy">
+            <p class="sheet__card-label">Contacto</p>
+            <p class="sheet__card-sub">¿Una idea o un fallo? Escríbeme: <span data-contact-value>hanzlhero@gmail.com</span></p>
+          </div>
+          <div class="sheet__card-actions">
+            <button class="btn btn--tonal sheet__btn copy-btn" type="button" data-sheet-copy="hanzlhero@gmail.com">
+              <span class="copy-btn__icons" aria-hidden="true">
+                <svg class="copy-btn__icon copy-btn__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="copy-btn__icon copy-btn__icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-copy-label>Copiar</span>
+            </button>
+            <a class="btn btn--outline sheet__btn" href="mailto:hanzlhero@gmail.com" data-contact-open>Abrir</a>
+          </div>
+        </li>
+
+        <!-- 3. Descargar -->
+        <li class="sheet__card">
+          <p class="sheet__card-label">NotchSpot <span data-release-version>1.21.0</span></p>
+          <p class="sheet__card-sub"><span data-normal-size>4,0 MB</span> · Android 8+</p>
+          <div class="sheet__card-actions">
+            <a class="btn btn--primary sheet__btn btn--block" href="#descargar" data-sheet-close-link>Descargar</a>
+          </div>
+        </li>
+
+        <!-- 4. Comprobar firma -->
+        <li class="sheet__card">
+          <p class="sheet__card-label">Firma SHA-256</p>
+          <p class="sheet__card-mono">3e1a6eee…ca065ca</p>
+          <div class="sheet__card-actions">
+            <button class="btn btn--tonal sheet__btn btn--block copy-btn" type="button" data-sheet-copy="3e1a6eee7000d5ec4f72e875e025ed55e8b98ba8a989e6cb171d64ea8ca065ca" aria-label="Copiar certificado SHA-256">
+              <span class="copy-btn__icons" aria-hidden="true">
+                <svg class="copy-btn__icon copy-btn__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="copy-btn__icon copy-btn__icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-copy-label>Copiar</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- 5. Privacidad (tarjeta enlace) -->
+        <li class="sheet__card sheet__card--link">
+          <a class="sheet__card-anchor" href="privacidad/">
+            <div>
+              <p class="sheet__card-label">Privacidad</p>
+              <p class="sheet__card-sub">Sin Internet</p>
+            </div>
+            <span class="sheet__card-arrow arrow-nudge" aria-hidden="true">→</span>
+          </a>
+        </li>
+
+        <!-- 6. Novedades (tarjeta enlace) -->
+        <li class="sheet__card sheet__card--link">
+          <a class="sheet__card-anchor" href="novedades/">
+            <div>
+              <p class="sheet__card-label">Novedades</p>
+              <p class="sheet__card-sub">Versión <span data-release-version>1.21.0</span></p>
+            </div>
+            <span class="sheet__card-arrow arrow-nudge" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+      <p class="sr-only" aria-live="polite" data-sheet-live></p>
+    </div>
+  </dialog>
+
+  <!-- Botón «Volver arriba» -->
+  <a class="to-top" href="#top" data-to-top aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5m0 0-5 5m5-5 5 5"/>
+    </svg>
+    <span class="to-top__label">Arriba</span>
+  </a>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/video.js" defer></script>
+  <script src="js/island.js" defer></script>
+  <script src="js/qr.js" defer></script>
+  <script src="js/download.js" defer></script>
+  <script type="module" src="js/motion/loader.js"></script>
+</body>
+</html>

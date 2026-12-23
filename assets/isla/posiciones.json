@@ -1,0 +1,346 @@
+{
+  "lienzo_completo_ancho": 1080,
+  "centro_camara_px": {
+    "x": 540,
+    "y": 60.5
+  },
+  "escala": "2,75 px por dp (pantalla de 393 dp de ancho)",
+  "recortes": {
+    "01-reposo": {
+      "claro": {
+        "x": 379,
+        "y": 0,
+        "ancho": 323,
+        "alto": 140
+      },
+      "oscuro": {
+        "x": 379,
+        "y": 0,
+        "ancho": 323,
+        "alto": 140
+      }
+    },
+    "02-camara-y-microfono": {
+      "claro": {
+        "x": 332,
+        "y": 0,
+        "ancho": 417,
+        "alto": 140
+      },
+      "oscuro": {
+        "x": 332,
+        "y": 0,
+        "ancho": 417,
+        "alto": 140
+      }
+    },
+    "03-musica": {
+      "claro": {
+        "x": 179,
+        "y": 0,
+        "ancho": 723,
+        "alto": 140
+      },
+      "oscuro": {
+        "x": 179,
+        "y": 0,
+        "ancho": 723,
+        "alto": 140
+      }
+    },
+    "04-musica-expandida": {
+      "claro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 549
+      },
+      "oscuro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 549
+      }
+    },
+    "05-musica-y-temporizador": {
+      "claro": {
+        "x": 179,
+        "y": 0,
+        "ancho": 814,
+        "alto": 140
+      },
+      "oscuro": {
+        "x": 179,
+        "y": 0,
+        "ancho": 814,
+        "alto": 140
+      }
+    },
+    "06-temporizador": {
+      "claro": {
+        "x": 212,
+        "y": 0,
+        "ancho": 657,
+        "alto": 140
+      },
+      "oscuro": {
+        "x": 212,
+        "y": 0,
+        "ancho": 657,
+        "alto": 140
+      }
+    },
+    "07-temporizador-expandido": {
+      "claro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 422
+      },
+      "oscuro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 422
+      }
+    },
+    "08-llamada-en-curso": {
+      "claro": {
+        "x": 201,
+        "y": 0,
+        "ancho": 679,
+        "alto": 140
+      },
+      "oscuro": {
+        "x": 201,
+        "y": 0,
+        "ancho": 679,
+        "alto": 140
+      }
+    },
+    "09-llamada-entrante": {
+      "claro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 312
+      },
+      "oscuro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 312
+      }
+    },
+    "10-navegacion": {
+      "claro": {
+        "x": 159,
+        "y": 0,
+        "ancho": 762,
+        "alto": 140
+      },
+      "oscuro": {
+        "x": 159,
+        "y": 0,
+        "ancho": 762,
+        "alto": 140
+      }
+    },
+    "11-navegacion-expandida": {
+      "claro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 367
+      },
+      "oscuro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 367
+      }
+    },
+    "12-notificacion": {
+      "claro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 367
+      },
+      "oscuro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 367
+      }
+    },
+    "13-notificacion-expandida": {
+      "claro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 499
+      },
+      "oscuro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 499
+      }
+    },
+    "14-respuestas-sugeridas": {
+      "claro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 615
+      },
+      "oscuro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 615
+      }
+    },
+    "15-codigo-de-verificacion": {
+      "claro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 455
+      },
+      "oscuro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 455
+      }
+    },
+    "16-cargando": {
+      "claro": {
+        "x": 109,
+        "y": 0,
+        "ancho": 863,
+        "alto": 145
+      },
+      "oscuro": {
+        "x": 109,
+        "y": 0,
+        "ancho": 863,
+        "alto": 145
+      }
+    },
+    "17-auriculares": {
+      "claro": {
+        "x": 90,
+        "y": 0,
+        "ancho": 901,
+        "alto": 145
+      },
+      "oscuro": {
+        "x": 90,
+        "y": 0,
+        "ancho": 901,
+        "alto": 145
+      }
+    },
+    "18-silencio": {
+      "claro": {
+        "x": 90,
+        "y": 0,
+        "ancho": 901,
+        "alto": 145
+      },
+      "oscuro": {
+        "x": 90,
+        "y": 0,
+        "ancho": 901,
+        "alto": 145
+      }
+    },
+    "19-alarma": {
+      "claro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 422
+      },
+      "oscuro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 422
+      }
+    },
+    "20-proximo-evento": {
+      "claro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 356
+      },
+      "oscuro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 356
+      }
+    },
+    "21-panel-rapido": {
+      "claro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 477
+      },
+      "oscuro": {
+        "x": 3,
+        "y": 78,
+        "ancho": 1074,
+        "alto": 477
+      }
+    },
+    "22-animacion-circulo": {
+      "claro": {
+        "x": 462,
+        "y": 0,
+        "ancho": 156,
+        "alto": 140
+      },
+      "oscuro": {
+        "x": 462,
+        "y": 0,
+        "ancho": 156,
+        "alto": 140
+      }
+    },
+    "23-animacion-pildora": {
+      "claro": {
+        "x": 379,
+        "y": 0,
+        "ancho": 323,
+        "alto": 140
+      },
+      "oscuro": {
+        "x": 379,
+        "y": 0,
+        "ancho": 323,
+        "alto": 140
+      }
+    },
+    "24-reposo-borde-de-colores": {
+      "claro": {
+        "x": 379,
+        "y": 0,
+        "ancho": 323,
+        "alto": 140
+      },
+      "oscuro": {
+        "x": 379,
+        "y": 0,
+        "ancho": 323,
+        "alto": 140
+      }
+    }
+  }
+}

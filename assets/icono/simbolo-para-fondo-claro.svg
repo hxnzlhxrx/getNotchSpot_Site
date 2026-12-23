@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 42 64 24" width="640" height="240" role="img" aria-label="NotchSpot">
+  <path d="M34,44 h40 a10,10 0 0 1 0,20 h-40 a10,10 0 0 1 0,-20 z" fill="#000" stroke="#000" stroke-width="1"/>
+  <circle cx="68" cy="54" r="4" fill="#5EE38A"/>
+  <path d="M36,50 h3 v8 h-3 z M41,47 h3 v14 h-3 z M46,51 h3 v6 h-3 z M51,48 h3 v12 h-3 z" fill="#FFF"/>
+</svg>

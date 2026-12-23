@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es" data-releases-url="../releases.json">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novedades · NotchSpot</title>
+  <meta name="description" content="Historial de versiones de NotchSpot para Android: rendimiento, nuevas actividades en vivo, temas, estabilidad y edición Android 8.">
+  <meta name="theme-color" content="#1E1E2E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#E6E9EF" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://{{DOMINIO}}/novedades/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://{{DOMINIO}}/novedades/">
+  <meta property="og:title" content="Novedades · NotchSpot">
+  <meta property="og:description" content="Todas las mejoras de cada versión de NotchSpot para Android.">
+  <meta property="og:image" content="https://{{DOMINIO}}/assets/og-notchspot.png">
+  <meta property="og:image:alt" content="La isla de NotchSpot mostrando una canción junto a la cámara de un teléfono">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/icono/notchspot.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icono/png/notchspot-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+
+  <link rel="preload" href="../assets/fuentes/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fuentes/space-grotesk-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/sheet.css">
+  <link rel="stylesheet" href="../css/devtag.css">
+  <link rel="stylesheet" href="../css/hero-video.css">
+  <link rel="stylesheet" href="../css/md3e.css">
+
+  <script src="../js/early.js"></script>
+</head>
+<body id="top">
+  <!-- Textura de ondas (wave lines) en 3 capas de profundidad -->
+  <div class="waves" aria-hidden="true">
+    <div class="waves__layer waves__layer--far">
+      <svg class="waves__svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path class="waves__path waves__path--subtle" d="M-120,120 C160,60 420,190 720,130 C1020,70 1240,180 1560,115"/>
+        <path class="waves__path waves__path--purple" d="M-120,250 C200,180 460,310 760,245 C1060,180 1280,295 1560,235"/>
+        <path class="waves__path waves__path--subtle" d="M-120,390 C180,325 480,455 780,395 C1080,335 1290,440 1560,380"/>
+        <path class="waves__path waves__path--cyan"   d="M-120,560 C210,490 500,625 810,565 C1120,505 1300,610 1560,550"/>
+        <path class="waves__path waves__path--subtle" d="M-120,730 C190,670 470,795 790,735 C1100,675 1300,785 1560,720"/>
+      </svg>
+    </div>
+    <div class="waves__layer waves__layer--mid">
+      <svg class="waves__svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path class="waves__path waves__path--pink"   d="M-120,185 C220,245 490,115 800,180 C1110,245 1310,130 1560,190"/>
+        <path class="waves__path waves__path--purple" d="M-120,465 C240,530 520,395 820,460 C1120,525 1320,410 1560,475"/>
+        <path class="waves__path waves__path--pink"   d="M-120,660 C230,725 510,595 830,660 C1150,725 1330,615 1560,670"/>
+      </svg>
+    </div>
+    <div class="waves__layer waves__layer--near">
+      <svg class="waves__svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path class="waves__path waves__path--cyan"   d="M-120,315 C260,240 540,390 860,320 C1180,250 1350,375 1560,310"/>
+        <path class="waves__path waves__path--purple" d="M-120,810 C250,745 560,875 880,815 C1200,755 1360,860 1560,805"/>
+      </svg>
+    </div>
+  </div>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="../" aria-label="NotchSpot, inicio">
+        <img class="brand__mark only-dark" src="../assets/icono/simbolo-para-fondo-oscuro.svg" width="44" height="17" alt="" aria-hidden="true">
+        <img class="brand__mark only-light" src="../assets/icono/simbolo-para-fondo-claro.svg" width="44" height="17" alt="" aria-hidden="true">
+        <span>NotchSpot</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <span class="nav-desktop__ind" aria-hidden="true"></span>
+        <a href="../#funciones">Qué hace</a>
+        <a href="../instalar/">Cómo instalar</a>
+        <a href="../privacidad/">Privacidad</a>
+        <a href="./" aria-current="page">Novedades</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang-picker" data-lang-picker>
+          <button class="lang-picker__btn" type="button" data-lang-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Cambiar idioma">
+            <svg class="lang-picker__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span data-lang-code data-no-i18n>ES</span>
+            <svg class="lang-picker__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul class="lang-picker__menu" role="listbox" data-lang-menu data-no-i18n aria-label="Seleccionar idioma">
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="es" aria-selected="true"><span>Español</span><span class="lang-picker__tag">ES</span></button></li>
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="en" aria-selected="false"><span>English</span><span class="lang-picker__tag">EN</span></button></li>
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="fr" aria-selected="false"><span>Français</span><span class="lang-picker__tag">FR</span></button></li>
+            <li role="presentation"><button class="lang-picker__opt" type="button" role="option" data-lang-option="pt-BR" aria-selected="false"><span>Português</span><span class="lang-picker__tag">PT</span></button></li>
+          </ul>
+        </div>
+
+        <button class="btn btn--icon" type="button" data-theme-toggle aria-label="Cambiar a tema claro">
+          <svg class="only-dark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="only-light" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <a class="btn btn--primary btn--sm" href="../#descargar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>
+          </svg>
+          <span class="header__cta-label-short">APK</span>
+          <span class="header__cta-label-full">Descargar</span>
+        </a>
+
+        <button class="btn btn--icon menu-toggle" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <div class="mobile-menu__top">
+      <a class="brand" href="../">
+        <img class="brand__mark only-dark" src="../assets/icono/simbolo-para-fondo-oscuro.svg" width="44" height="17" alt="" aria-hidden="true">
+        <img class="brand__mark only-light" src="../assets/icono/simbolo-para-fondo-claro.svg" width="44" height="17" alt="" aria-hidden="true">
+        <span>NotchSpot</span>
+      </a>
+      <button class="btn btn--icon" type="button" data-menu-close aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6l-12 12"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Menú móvil">
+      <a href="../#funciones">Qué hace</a>
+      <a href="../instalar/">Cómo instalar</a>
+      <a href="../privacidad/">Privacidad</a>
+      <a href="./" aria-current="page">Novedades</a>
+      <button class="btn btn--outline btn--lg btn--block" type="button" data-sheet-open aria-label="Abrir contacto"><span class="btn-mis-datos__avatar" aria-hidden="true">&lt;/&gt;</span><span>Contacto</span></button>
+      <div class="mobile-lang" role="group" aria-label="Seleccionar idioma" data-no-i18n>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="es" aria-pressed="true">ES</button>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="en" aria-pressed="false">EN</button>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="fr" aria-pressed="false">FR</button>
+        <button class="mobile-lang__btn" type="button" data-lang-mobile="pt-BR" aria-pressed="false">PT</button>
+      </div>
+    </nav>
+    <div class="mobile-menu__cta">
+      <a class="btn btn--primary btn--lg btn--block" href="../#descargar">Descargar para Android</a>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <header class="page-hero">
+      <div class="container">
+        <span class="eyebrow">HISTORIAL DE VERSIONES</span>
+        <h1 class="page-hero__title">Cómo evoluciona NotchSpot</h1>
+        <p class="page-hero__lead">La versión más reciente aparece abierta arriba. Cada publicación incluye dos ediciones: normal (Android 11 o superior) y Edición Android 8 (Android 8, 9 y 10).</p>
+      </div>
+    </header>
+    <div data-hero-sentinel aria-hidden="true"></div>
+
+    <div class="container changelog-stack">
+      <!-- 1.21.0 (abierta por defecto) -->
+      <details class="changelog-item halftone-dots" open>
+        <summary class="changelog-item__summary">
+          <span class="changelog-item__head">
+            <span class="badge badge--accent">1.21.0</span>
+            <span class="badge">21 de diciembre de 2026</span>
+            <span class="changelog-item__title">Más fluida, más ligera y más rápida al abrir</span>
+          </span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="changelog-item__body">
+          <ul>
+            <li>Animaciones más suaves con menos trabajo por fotograma, especialmente perceptibles en teléfonos modestos.</li>
+            <li>Las fotos, avatares, iconos y colores de las notificaciones se cargan en segundo plano para abrir cada tarjeta sin tirones.</li>
+            <li>Las carátulas de música también se procesan en segundo plano.</li>
+            <li>Alarmas y calendario dejan de consultarse cada 30 segundos: solo se revisan cuando hace falta y reaccionan al instante si modificas un evento.</li>
+            <li>Los ajustes se guardan sin frenar la pantalla —incluso al arrastrar un deslizador— y no se pierden si el app se cierra de golpe.</li>
+            <li>Guardado más seguro para el historial local.</li>
+            <li>Arranque del app sensiblemente más rápido.</li>
+          </ul>
+          <p class="mt-6"><a class="btn btn--primary btn--sm" href="../#descargar">Descargar versión 1.21.0</a></p>
+        </div>
+      </details>
+
+      <!-- 1.19 -->
+      <details class="changelog-item">
+        <summary class="changelog-item__summary">
+          <span class="changelog-item__head">
+            <span class="badge">1.19</span>
+            <span class="changelog-item__title">La isla nace y vuelve por la cámara</span>
+          </span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="changelog-item__body">
+          <ul>
+            <li>Al iniciar, desbloquear o volver de un juego o vídeo a pantalla completa, la isla brota desde la cámara: pasa de círculo a píldora y hace el camino inverso al ocultarse. Puedes desactivarlo en <strong>Apariencia → Animación</strong>.</li>
+            <li>Cuando termina una actividad y permanece la píldora en reposo, se encoge de lado suavemente hasta ella.</li>
+            <li><strong>Indicador de cámara frontal:</strong> al encenderse el lente frontal, lanza una onda, dibuja un anillo fino alrededor y muestra qué app la está usando.</li>
+            <li>El anillo rodea siempre por fuera la zona de protección de Android: se calcula sola o puedes afinarla con la cámara abierta desde un panel flotante.</li>
+            <li><strong>Calibración del anillo:</strong> ajuste fino de tamaño, grosor y posición de medio en medio punto, con 24 colores y tono libre.</li>
+            <li>El aviso de qué app usa la cámara estrena su propia píldora con tamaño y posición independientes.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 1.18 -->
+      <details class="changelog-item">
+        <summary class="changelog-item__summary">
+          <span class="changelog-item__head">
+            <span class="badge">1.18</span>
+            <span class="changelog-item__title">Mocha × Drácula y tramas pop-art</span>
+          </span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="changelog-item__body">
+          <ul>
+            <li>Nuevo tema principal <strong>Mocha × Drácula</strong> junto con su versión clara.</li>
+            <li>Tramas pop-art de puntos y rayas en mosaicos, tarjetas y fondos.</li>
+            <li><strong>Modos de energía</strong> y límite de fotogramas para reducir aún más el trabajo en segundo plano.</li>
+            <li>Guías de permisos plegables que se adaptan solo a lo que falta por activar.</li>
+            <li>Copias de seguridad más rápidas con barra de progreso.</li>
+            <li><strong>Protección máxima</strong> y guía dedicada para evitar cierres en HyperOS.</li>
+            <li>Detección automática si HyperOS congela el app con la pantalla encendida: lo registra en el historial, redibuja la isla y sugiere activar Protección máxima.</li>
+            <li>El historial identifica qué componente detuvo el app (Seguridad de HyperOS, Recientes o Ajustes).</li>
+            <li>Corregido el fallo que dejaba translúcida la píldora tras deslizar una notificación.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 1.15 -->
+      <details class="changelog-item">
+        <summary class="changelog-item__summary">
+          <span class="changelog-item__head">
+            <span class="badge">1.15</span>
+            <span class="changelog-item__title">Notch en U y V y Edición Android 8</span>
+          </span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="changelog-item__body">
+          <ul>
+            <li>Modo específico para pantallas con muesca en U o en V.</li>
+            <li>Estreno de la <strong>Edición Android 8</strong>, pensada para teléfonos con Android 8, 9 y 10.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 1.14 -->
+      <details class="changelog-item">
+        <summary class="changelog-item__summary">
+          <span class="changelog-item__head">
+            <span class="badge">1.14</span>
+            <span class="changelog-item__title">Optimización de rendimiento</span>
+          </span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="changelog-item__body">
+          <ul>
+            <li>Revisión a fondo del consumo interno para reducir carga de procesador y gasto de batería.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 1.12 -->
+      <details class="changelog-item">
+        <summary class="changelog-item__summary">
+          <span class="changelog-item__head">
+            <span class="badge">1.12</span>
+            <span class="changelog-item__title">Más estabilidad en el día a día</span>
+          </span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="changelog-item__body">
+          <ul>
+            <li>Corregidos cierres y reinicios inesperados.</li>
+            <li>La isla ya no vuelve transparente tras reiniciar el teléfono.</li>
+            <li>La píldora en reposo mantiene siempre el tamaño elegido.</li>
+            <li>Nueva guía rápida para cuando Xiaomi revoca el permiso de Accesibilidad.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 1.10 -->
+      <details class="changelog-item">
+        <summary class="changelog-item__summary">
+          <span class="changelog-item__head">
+            <span class="badge">1.10</span>
+            <span class="changelog-item__title">Actividades en vivo y panel rápido</span>
+          </span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="changelog-item__body">
+          <ul>
+            <li><strong>Códigos de verificación</strong> copiables en un toque, imágenes en notificaciones, respuestas sugeridas y color propio por app.</li>
+            <li>Nuevas actividades en vivo: alarmas, próximo evento del calendario, música y carga.</li>
+            <li><strong>Panel rápido</strong> configurable al mantener pulsada la píldora en reposo.</li>
+            <li>Estilos de animación y opción integrada para reducir el movimiento.</li>
+            <li>Asistente de calibración, registro de errores, pantalla de batería, novedades y tutorial inicial.</li>
+            <li>Soporte para italiano y alemán.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 1.9 -->
+      <details class="changelog-item">
+        <summary class="changelog-item__summary">
+          <span class="changelog-item__head">
+            <span class="badge">1.9</span>
+            <span class="changelog-item__title">Copias de seguridad y nuevos idiomas</span>
+          </span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="changelog-item__body">
+          <ul>
+            <li>Exportación y restauración de todos los ajustes en archivos locales.</li>
+            <li>Transición de cierre de tarjeta a píldora y a círculo.</li>
+            <li>Soporte para inglés, portugués y francés.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__bento">
+        <div class="footer__card footer__card--brand halftone-dots">
+          <div class="footer__brand-head">
+            <span class="footer__island-pill">
+              <span class="footer__island-dot" aria-hidden="true"></span>
+              <span>NotchSpot</span>
+            </span>
+            <span class="badge badge--accent">v<span data-release-version>1.21.0</span></span>
+          </div>
+          <p class="footer__tagline">Tu cámara frontal, convertida en isla.</p>
+          <div class="footer__chips">
+            <span class="badge badge--success">Software libre · GPLv3</span>
+            <span class="badge">Sin Internet</span>
+            <span class="badge">Gratis · Android 8+</span>
+          </div>
+          <div class="footer__brand-actions">
+            <a class="btn btn--primary btn--sm" href="../#descargar">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+              <span>Descargar APK</span>
+            </a>
+            <button class="btn btn--tonal btn--sm" type="button" data-sheet-open aria-label="Abrir contacto">
+              <span>Contacto</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer__card footer__card--nav">
+          <p class="footer__heading">Explorar</p>
+          <ul class="footer__links">
+            <li><a href="../instalar/"><span>Cómo instalar</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+            <li><a href="../privacidad/"><span>Privacidad</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+            <li><a href="./" aria-current="page"><span>Novedades</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+            <li><a href="../#comprobar"><span>Verificar archivos SHA-256</span><span class="arrow-nudge" aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer__card footer__card--creator halftone-stripes">
+          <p class="footer__heading">Creador</p>
+          <div class="footer__creator-box">
+            <a
+              class="devtag"
+              href="https://hxnzlhxrx.github.io/meuPortfolio"
+              target="_blank"
+              rel="me noopener noreferrer"
+              data-devtag-link
+              aria-label="Visitar el portafolio de gishikoDev (abre en una pestaña nueva)"
+            >
+              <span class="devtag__glow" aria-hidden="true"></span>
+              <span class="devtag__ripples" aria-hidden="true"></span>
+              <span class="devtag__logo">&lt;/gishikoDev_&gt;</span>
+              <svg class="devtag__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5h8v8"/><path d="m15 5-9 9"/></svg>
+            </a>
+            <p class="footer__muted">Desarrollo y diseño de NotchSpot</p>
+          </div>
+          <div class="footer__contact-row">
+            <span class="footer__contact-label">Contacto directo</span>
+            <a class="footer__mail-link link-animated" href="mailto:hanzlhero@gmail.com">hanzlhero@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <details class="footer__disclaimer">
+        <summary class="footer__disclaimer-summary">
+          <span class="footer__disclaimer-head">
+            <svg class="footer__disclaimer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span>Licencia GPLv3 y descargo de responsabilidad</span>
+            <span class="badge badge--warning" data-no-i18n>GPLv3 · AS IS</span>
+          </span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="footer__disclaimer-body">
+          <div class="footer__disclaimer-block">
+            <p class="footer__disclaimer-title">Licencia de software libre (GNU GPLv3)</p>
+            <p>NotchSpot es software libre y se distribuye de forma gratuita bajo los términos de la Licencia Pública General de GNU, versión 3 (GNU GPLv3). Puedes usar, estudiar, compartir y modificar este software respetando las condiciones establecidas en dicha licencia.</p>
+          </div>
+          <div class="footer__disclaimer-block">
+            <p class="footer__disclaimer-title">Descargo de responsabilidad («AS IS»)</p>
+            <p>Este software se proporciona gratuitamente «tal cual» («AS IS»), sin garantías de ningún tipo, expresas ni implícitas, incluidas las garantías de comerciabilidad, idoneidad para un propósito particular o ausencia de fallos. El usuario asume la totalidad del riesgo y de cualquier responsabilidad legal derivada de la descarga, instalación, uso o uso indebido del software; ni el autor ni posibles colaboradores serán responsables por daños directos, indirectos, incidentales, pérdida de datos o mal funcionamiento del dispositivo.</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="footer__bottom">
+        <p class="footer__license-line">Software libre bajo licencia GNU GPLv3 · Distribuido gratuitamente «AS IS».</p>
+        <p>NotchSpot no está afiliado a ningún fabricante de teléfonos. Android es una marca de Google LLC.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pestaña inferior «Contacto» (sobresale al llegar al footer) -->
+  <button class="data-tab" type="button" data-footer-tab data-sheet-open aria-label="Abrir contacto">
+    <span class="btn-mis-datos__avatar" aria-hidden="true">&lt;/&gt;</span>
+    <span>Contacto</span>
+    <svg class="data-tab__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- ==================== HOJA INFERIOR «CONTACTO» ==================== -->
+  <dialog class="sheet" id="contacto-sheet" aria-labelledby="sheet-title" closedby="any">
+    <div class="sheet__grip" data-sheet-grip>
+      <span class="sheet__handle" aria-hidden="true"></span>
+      <h2 class="sheet__title" id="sheet-title" tabindex="-1">Contacto</h2>
+      <button class="btn btn--icon sheet__close" type="button" data-sheet-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet__body">
+      <ul class="sheet__grid" role="list">
+        <!-- 1. Creador -->
+        <li class="sheet__card sheet__card--wide sheet__card--row">
+          <div class="sheet__card-copy">
+            <p class="sheet__card-label">Creador</p>
+            <p class="sheet__card-sub">Desarrollo y diseño de NotchSpot</p>
+          </div>
+          <a
+            class="devtag"
+            href="https://hxnzlhxrx.github.io/meuPortfolio"
+            target="_blank"
+            rel="me noopener noreferrer"
+            data-devtag-link
+            aria-label="Visitar el portafolio de gishikoDev (abre en una pestaña nueva)"
+          >
+            <span class="devtag__glow" aria-hidden="true"></span>
+            <span class="devtag__ripples" aria-hidden="true"></span>
+            <span class="devtag__logo">&lt;/gishikoDev_&gt;</span>
+            <svg class="devtag__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5h8v8"/><path d="m15 5-9 9"/></svg>
+          </a>
+        </li>
+
+        <!-- 2. Contacto -->
+        <li class="sheet__card sheet__card--wide sheet__card--row">
+          <div class="sheet__card-copy">
+            <p class="sheet__card-label">Contacto</p>
+            <p class="sheet__card-sub">¿Una idea o un fallo? Escríbeme: <span data-contact-value>hanzlhero@gmail.com</span></p>
+          </div>
+          <div class="sheet__card-actions">
+            <button class="btn btn--tonal sheet__btn copy-btn" type="button" data-sheet-copy="hanzlhero@gmail.com">
+              <span class="copy-btn__icons" aria-hidden="true">
+                <svg class="copy-btn__icon copy-btn__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="copy-btn__icon copy-btn__icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-copy-label>Copiar</span>
+            </button>
+            <a class="btn btn--outline sheet__btn" href="mailto:hanzlhero@gmail.com" data-contact-open>Abrir</a>
+          </div>
+        </li>
+
+        <!-- 3. Descargar -->
+        <li class="sheet__card">
+          <p class="sheet__card-label">NotchSpot <span data-release-version>1.21.0</span></p>
+          <p class="sheet__card-sub"><span data-normal-size>4,0 MB</span> · Android 8+</p>
+          <div class="sheet__card-actions">
+            <a class="btn btn--primary sheet__btn btn--block" href="../#descargar" data-sheet-close-link>Descargar</a>
+          </div>
+        </li>
+
+        <!-- 4. Comprobar firma -->
+        <li class="sheet__card">
+          <p class="sheet__card-label">Firma SHA-256</p>
+          <p class="sheet__card-mono">3e1a6eee…ca065ca</p>
+          <div class="sheet__card-actions">
+            <button class="btn btn--tonal sheet__btn btn--block copy-btn" type="button" data-sheet-copy="3e1a6eee7000d5ec4f72e875e025ed55e8b98ba8a989e6cb171d64ea8ca065ca" aria-label="Copiar certificado SHA-256">
+              <span class="copy-btn__icons" aria-hidden="true">
+                <svg class="copy-btn__icon copy-btn__icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="copy-btn__icon copy-btn__icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-copy-label>Copiar</span>
+            </button>
+          </div>
+        </li>
+
+        <!-- 5. Privacidad (tarjeta enlace) -->
+        <li class="sheet__card sheet__card--link">
+          <a class="sheet__card-anchor" href="../privacidad/">
+            <div>
+              <p class="sheet__card-label">Privacidad</p>
+              <p class="sheet__card-sub">Sin Internet</p>
+            </div>
+            <span class="sheet__card-arrow arrow-nudge" aria-hidden="true">→</span>
+          </a>
+        </li>
+
+        <!-- 6. Novedades (tarjeta enlace) -->
+        <li class="sheet__card sheet__card--link">
+          <a class="sheet__card-anchor" href="./">
+            <div>
+              <p class="sheet__card-label">Novedades</p>
+              <p class="sheet__card-sub">Versión <span data-release-version>1.21.0</span></p>
+            </div>
+            <span class="sheet__card-arrow arrow-nudge" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+      <p class="sr-only" aria-live="polite" data-sheet-live></p>
+    </div>
+  </dialog>
+
+  <a class="to-top" href="#top" data-to-top aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg>
+    <span class="to-top__label">Arriba</span>
+  </a>
+
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script type="module" src="../js/motion/loader.js"></script>
+</body>
+</html>

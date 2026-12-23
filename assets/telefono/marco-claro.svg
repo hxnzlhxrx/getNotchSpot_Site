@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1156" height="2400" viewBox="0 0 1156 2400">
+  <!-- Generic phone without brand. Screen: x=38 y=30 1080x2340, corner radius 100. Camera centre: (578, 90.5). -->
+  <rect x="1148" y="520" width="6" height="190" rx="3" fill="#BCC0CC"/>
+  <rect x="1148" y="780" width="6" height="120" rx="3" fill="#BCC0CC"/>
+  <path fill-rule="evenodd" fill="#DCE0E8" d="M136,0 H1020 A128,128 0 0 1 1148,128 V2272 A128,128 0 0 1 1020,2400 H136 A128,128 0 0 1 8,2272 V128 A128,128 0 0 1 136,0 Z M138,30 H1018 A100,100 0 0 1 1118,130 V2270 A100,100 0 0 1 1018,2370 H138 A100,100 0 0 1 38,2270 V130 A100,100 0 0 1 138,30 Z"/>
+  <path fill-rule="evenodd" fill="#06060A" d="M136,12 H1020 A116,116 0 0 1 1136,128 V2272 A116,116 0 0 1 1020,2388 H136 A116,116 0 0 1 20,2272 V128 A116,116 0 0 1 136,12 Z M138,30 H1018 A100,100 0 0 1 1118,130 V2270 A100,100 0 0 1 1018,2370 H138 A100,100 0 0 1 38,2270 V130 A100,100 0 0 1 138,30 Z"/>
+  <path fill="none" stroke="#ACB0BE" stroke-width="3" d="M136,0 H1020 A128,128 0 0 1 1148,128 V2272 A128,128 0 0 1 1020,2400 H136 A128,128 0 0 1 8,2272 V128 A128,128 0 0 1 136,0 Z"/>
+  <circle cx="578" cy="90.5" r="15" fill="#050507"/>
+  <circle cx="578" cy="90.5" r="9" fill="#0E0E16" stroke="#1C1C28" stroke-width="2"/>
+  <circle cx="574" cy="86.5" r="2.4" fill="#5A5F7A" fill-opacity=".55"/>
+</svg>
